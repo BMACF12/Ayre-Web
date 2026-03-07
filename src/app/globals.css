@@ -1,0 +1,370 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   TOKENS GLOBALES — Centro AYRE Design System
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ── Colores base (modo claro) ─────────────────────────── */
+    --background: #fafaf9;
+    /* stone-50   */
+    --foreground: #1c1917;
+    /* stone-900  */
+    --surface: #ffffff;
+    --surface-raised: #f5f5f4;
+    /* stone-100  */
+    --muted: #78716c;
+    /* stone-500  */
+    --muted-foreground: #a8a29e;
+    /* stone-400  */
+    --border: #e7e5e4;
+    /* stone-200  */
+    --border-strong: #d6d3d1;
+    /* stone-300  */
+
+    /* ── Color primario: Celeste AYRE ─────────────────────────── */
+    --primary: #0ea5e9;
+    /* ayre-500   */
+    --primary-hover: #0284c7;
+    /* ayre-600   */
+    --primary-active: #0369a1;
+    /* ayre-700   */
+    --primary-foreground: #ffffff;
+    --primary-subtle: #f0f9ff;
+    /* ayre-50    */
+    --primary-muted: #bae6fd;
+    /* ayre-200   */
+
+    /* ── Acento: Naranja ─────────────────────────────────────── */
+    --accent: #f97316;
+    /* gold-500   */
+    --accent-hover: #ea580c;
+    /* gold-600   */
+    --accent-foreground: #ffffff;
+    --accent-subtle: #fff7ed;
+    /* gold-50    */
+
+    /* ── Semánticos ─────────────────────────────────────────── */
+    --success: #16a34a;
+    --success-subtle: #f0fdf4;
+    --error: #dc2626;
+    --error-subtle: #fef2f2;
+    --warning: #d97706;
+    --warning-subtle: #fffbeb;
+    --info: #0284c7;
+    --info-subtle: #f0f9ff;
+
+    /* ── Tipografía ─────────────────────────────────────────── */
+    --font-poppins: "Poppins", system-ui, sans-serif;
+    --font-inter: "Inter", system-ui, sans-serif;
+
+    /* ── Radios de borde ────────────────────────────────────── */
+    --radius-sm: 0.375rem;
+    /* 6px  */
+    --radius: 0.625rem;
+    /* 10px */
+    --radius-md: 0.875rem;
+    /* 14px */
+    --radius-lg: 1.25rem;
+    /* 20px */
+    --radius-xl: 1.75rem;
+    /* 28px */
+
+    /* ── Sombras ────────────────────────────────────────────── */
+    --shadow-color: 0 0% 0%;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.10);
+
+    /* ── Transiciones globales ──────────────────────────────── */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* ── El proyecto AYRE utiliza un sistema de color claro por defecto para transmitir bienestar. ── */
+
+  /* ── Reset y base tipográfica ────────────────────────────────── */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-inter);
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition:
+      background-color var(--transition-slow),
+      color var(--transition-slow);
+  }
+
+  /* ── Tipografía jerárquica ───────────────────────────────────── */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+  }
+
+  h5 {
+    font-size: 1.125rem;
+  }
+
+  h6 {
+    font-size: 1rem;
+  }
+
+  p {
+    font-family: var(--font-inter);
+    line-height: 1.7;
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  a:hover {
+    color: var(--primary-hover);
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Scrollbar personalizada ─────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary-muted);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+
+  /* ── Focus visible accesible ─────────────────────────────────── */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* ── Selección de texto ──────────────────────────────────────── */
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* ============================================================
+   CAPA DE COMPONENTES — Clases reutilizables
+   ============================================================ */
+
+@layer components {
+
+  /* ── Botones ─────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-heading font-semibold text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply btn bg-ayre-500 text-white hover:bg-ayre-600 active:bg-ayre-700 focus-visible:ring-ayre-500 shadow-soft hover:shadow-glow-green hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply btn border-2 border-ayre-500 text-ayre-600 bg-transparent hover:bg-ayre-50 active:bg-ayre-100 focus-visible:ring-ayre-500;
+  }
+
+  .btn-ghost {
+    @apply btn text-stone-600 hover:bg-stone-100 hover:text-stone-900 focus-visible:ring-stone-400;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-500 text-white hover:bg-gold-600 active:bg-gold-700 focus-visible:ring-gold-400 shadow-soft hover:shadow-glow-gold hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* ── Tarjetas ────────────────────────────────────────────────── */
+  .card {
+    @apply rounded-2xl bg-white border border-stone-200 shadow-soft transition-all duration-300 overflow-hidden;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-soft-lg hover:-translate-y-1 hover:border-ayre-200;
+  }
+
+  .card-glass {
+    @apply rounded-2xl backdrop-blur-md bg-white/80 border border-white/60 shadow-soft;
+  }
+
+  /* ── Contenedor principal ────────────────────────────────────── */
+  .container-ayre {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Secciones ───────────────────────────────────────────────── */
+  .section {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .section-sm {
+    @apply py-8 sm:py-12 lg:py-16;
+  }
+
+  /* ── Texto con gradiente de marca ────────────────────────────── */
+  .text-gradient-ayre {
+    @apply bg-gradient-to-r from-ayre-600 to-ayre-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-600 to-gold-400 bg-clip-text text-transparent;
+  }
+
+  /* ── Badges / Pills ──────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold font-heading;
+  }
+
+  .badge-primary {
+    @apply badge bg-ayre-100 text-ayre-700;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold-100 text-gold-700;
+  }
+
+  /* ── Separador decorativo ────────────────────────────────────── */
+  .divider-ayre {
+    @apply w-16 h-1 bg-gradient-ayre rounded-full;
+  }
+
+  /* ── Input base ──────────────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-ayre-500 focus:border-transparent transition-all duration-200;
+  }
+}
+
+/* ============================================================
+   CAPA DE UTILIDADES — Helpers adicionales
+   ============================================================ */
+
+@layer utilities {
+
+  /* ── Texto ───────────────────────────────────────────────────── */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .font-heading {
+    font-family: var(--font-poppins);
+  }
+
+  .font-body {
+    font-family: var(--font-inter);
+  }
+
+  /* ── Fondos con gradiente AYRE ───────────────────────────────── */
+  .bg-ayre-gradient {
+    background: var(--primary);
+  }
+
+  .bg-hero-pattern {
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.10) 0%, transparent 50%);
+  }
+
+  /* ── Animaciones de visibilidad (para Framer Motion opción CSS) */
+  .motion-safe\:animate-fade-in {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-in-up 0.6s ease-out forwards;
+    }
+  }
+
+  /* ── Glass effect ────────────────────────────────────────────── */
+  .glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-dark {
+    background: rgba(28, 25, 23, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* ── Shimmer loading ─────────────────────────────────────────── */
+  .shimmer {
+    background: linear-gradient(90deg,
+        var(--surface-raised) 0%,
+        var(--border) 50%,
+        var(--surface-raised) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
