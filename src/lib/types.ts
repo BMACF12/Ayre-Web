@@ -39,11 +39,25 @@ export interface Servicio {
 // ─── Programas ───────────────────────────────────────────────────
 export interface Programa {
     id: string;
+    slug: string;
     name: string;
-    area: string;
+    area: string;          // Psicología, Fisioterapia, etc.
     ageGroup: "Niños" | "Adolescentes" | "Adultos" | "Todos";
     modality: "Presencial" | "Virtual" | "Híbrido";
-    description: string;
+    shortDescription: string;
+    fullDescription: string;
+
+    // Metadata específica de programas grupales / talleres
+    startDate?: string;    // Ej: "15 de Mayo, 2024"
+    schedule?: string;     // Ej: "Sábados de 10:00 a 12:00"
+    duration?: string;     // Ej: "6 semanas"
+    spots?: number;        // Cantidad de cupos (Ej: 15)
+    price?: string;        // Opcional, o "Contactar para precio"
+
+    instructors?: string[]; // IDs o nombres del equipo que lo dirige
+    benefits?: string[];
+    image?: string;
+    isActive: boolean;     // Para ocultar programas que ya no aplican este mes
 }
 
 // ─── Equipo ──────────────────────────────────────────────────────
