@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
     services_summary: "Psicología | Fisioterapia | Estimulación | Clases Dirigidas",
     url: "https://ayre.com", // TODO: Cambiar por dominio real final
     contact: {
-        email: "contacto@centroayre.com", // Referencial
+        email: "ayrecdi@gmail.com",
         phone: "098 330 8332",
         phone2: "096 875 5523",
         address: "Av Carlos Mantilla Oe7-177 y Miami",

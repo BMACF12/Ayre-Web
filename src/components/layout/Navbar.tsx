@@ -93,7 +93,7 @@ export function Navbar() {
                             href={ROUTES.CONTACTO}
                             className="inline-flex items-center justify-center px-6 py-2 bg-white text-stone-900 rounded-full text-sm font-semibold hover:bg-stone-100 transition-colors shadow-soft"
                         >
-                            hola@ayre.com
+                            ayrecdi@gmail.com
                         </Link>
                     </div>
 
@@ -139,7 +139,7 @@ export function Navbar() {
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="mt-4 text-center px-6 py-3 bg-white text-stone-900 rounded-full font-semibold shadow-soft"
                             >
-                                Contactar (hola@ayre.com)
+                                Contactar (ayrecdi@gmail.com)
                             </Link>
                         </div>
                     </motion.div>
