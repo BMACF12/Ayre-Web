@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { FadeIn, ScrollReveal, StaggerChildren, StaggerItem } from "@/components/animations";
-import { MapPin, Phone, Mail, Clock, Send, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, MessageCircle, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -139,19 +139,60 @@ export default function ContactoPage() {
                 </div>
             </section>
 
-            {/* ─── Mapa Embebido Opcional (Si deseas mostrarlo, se sugiere un iframe de google maps) ──────────────────────────────────────────────── */}
-            <section className="w-full h-[500px] bg-stone-200 relative overflow-hidden">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3550.817478056586!2d-79.03458668273673!3d-8.106646545199997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d9c7af5dd41%3A0xcfe81e64903332c0!2sTrujillo%2C%20Peru!5e0!3m2!1sen!2sus!4v1715456247963!5m2!1sen!2sus"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen={true}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Ubicación de Centro AYRE"
-                    className="absolute inset-0 grayscale contrast-125 opacity-90 transition-all duration-700 hover:grayscale-0"
-                />
+            {/* ─── Mapa Embebido Mejorado ──────────────────────────────────────────────── */}
+            <section className="py-16 md:py-24 bg-transparent relative overflow-hidden">
+                <div className="container-ayre relative z-10">
+                    <ScrollReveal>
+                        <div className="text-center max-w-2xl mx-auto mb-12">
+                            <h2 className="text-3xl font-heading font-bold text-stone-900 mb-4">
+                                Encuéntranos en <span className="text-ayre-600">nuestra sede</span>
+                            </h2>
+                            <p className="text-stone-600 text-lg">
+                                Siéntete libre de visitarnos. Contamos con instalaciones diseñadas para brindarte la mayor comodidad y seguridad durante todo tu proceso.
+                            </p>
+                        </div>
+                    </ScrollReveal>
+
+                    <ScrollReveal preset="zoom">
+                        <div className="relative w-full h-[500px] md:h-[600px] rounded-[2.5rem] overflow-hidden shadow-soft-xl border-[8px] border-stone-50 group bg-stone-100">
+                            {/* Iframe del Mapa */}
+                            <iframe
+                                src="https://maps.google.com/maps?q=-0.0944332,-78.4434332&t=&z=16&ie=UTF8&iwloc=&output=embed&hl=es"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen={true}
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                title="Ubicación de Centro AYRE"
+                                className="absolute inset-0 w-full h-full grayscale-[50%] contrast-100 transition-all duration-700 group-hover:grayscale-0"
+                            />
+
+                            {/* Tarjeta Flotante con la Dirección */}
+                            <div className="absolute bottom-6 left-6 right-6 md:right-auto md:bottom-10 md:left-10 bg-white/95 backdrop-blur-md p-6 rounded-3xl shadow-lg border border-white/20 md:max-w-sm flex flex-col sm:flex-row items-start gap-4 transition-transform duration-500 hover:-translate-y-2">
+                                <div className="w-12 h-12 bg-ayre-100 text-ayre-600 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner">
+                                    <MapPin size={24} />
+                                </div>
+                                <div className="flex-1 w-full">
+                                    <h4 className="font-heading font-bold text-stone-900 text-lg mb-1">
+                                        Nuestra Ubicación
+                                    </h4>
+                                    <p className="text-stone-600 text-sm leading-relaxed mb-4">
+                                        ESMAQ (Escuela Superior Militar de Aviación Cosme Rennella B.)
+                                    </p>
+                                    <a
+                                        href="https://www.google.com/maps/place/ESMAQ/@-0.0944332,-78.4434332,17z"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 bg-ayre-500 text-white rounded-full text-sm font-semibold hover:bg-ayre-600 shadow-soft hover:shadow-glow-green hover:-translate-y-0.5 transition-all duration-300"
+                                    >
+                                        Abrir en Maps <ArrowRight size={16} />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </ScrollReveal>
+                </div>
             </section>
         </main>
     );
