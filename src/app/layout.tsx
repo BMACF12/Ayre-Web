@@ -3,6 +3,7 @@ import { Inter, Poppins } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/animations";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 // ─── Fuentes Google ──────────────────────────────────────────────
@@ -97,6 +98,7 @@ export default function RootLayout({
           </PageTransition>
         </div>
         <Footer />
+        <Toaster position="top-center" richColors theme="light" />
       </body>
     </html>
   );
