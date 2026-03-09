@@ -91,89 +91,81 @@ export function TimelineSection() {
                     {/* Línea lateral (Móvil) */}
                     <div className="md:hidden absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-ayre-400 to-gold-400 rounded-full" />
 
-                    <div className="space-y-12 md:space-y-24 relative z-10">
+                    <div className="space-y-12 md:space-y-24 relative z-10 w-full">
                         {TIMELINE_EVENTS.map((event, index) => {
-                            // Alternar lados en desktop: par = derecha, impar = izquierda
+                            // Alternar lados en desktop: par = tarjeta izquierda, impar = tarjeta derecha
                             const isEven = index % 2 === 0;
 
                             return (
                                 <div
                                     key={event.year}
-                                    className={cn(
-                                        "flex flex-col md:flex-row items-start md:items-center relative pl-16 md:pl-0",
-                                        isEven ? "md:flex-row-reverse" : ""
-                                    )}
+                                    className="flex flex-col md:flex-row items-center relative pl-16 md:pl-0 group"
                                 >
-                                    {/* Icono central / Marcador */}
-                                    <ScrollReveal
-                                        preset="zoom"
-                                        className={cn(
-                                            "absolute md:relative left-0 md:left-auto md:w-[15%] flex justify-center flex-shrink-0 z-20 mt-1 md:mt-0",
-                                            isEven ? "md:pr-0 md:pl-0" : "md:pl-0 md:pr-0"
-                                        )}
-                                    >
-                                        <div className={cn(
-                                            "w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center border-4 border-white shadow-lg z-20 transition-transform duration-300 hover:scale-110",
-                                            event.bgClass,
-                                            event.colorClass
-                                        )}>
-                                            <event.icon className="w-6 h-6 md:w-8 md:h-8" />
-                                        </div>
-                                    </ScrollReveal>
 
                                     {/* Contenido (Tarjeta) */}
                                     <div className={cn(
-                                        "w-full md:w-[42.5%] relative", // 42.5% para dejar 15% al nodo central (42.5 + 15 + 42.5 = 100)
-                                        isEven ? "md:pr-12 md:text-right" : "md:pl-12 md:text-left"
+                                        "w-full md:w-[42.5%] relative z-10 transition-transform duration-500",
+                                        isEven ? "md:order-1 md:pr-12 md:text-right" : "md:order-3 md:pl-12 md:text-left"
                                     )}>
                                         <ScrollReveal
                                             preset={isEven ? "slideLeft" : "slideRight"}
                                             amount={0.3}
+                                            className="h-full"
                                         >
-                                            <div className="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-stone-100 hover:shadow-lg transition-all duration-300 group overflow-hidden">
-
-                                                {/* Header & Description */}
-                                                <div className="relative z-10">
-                                                    <div className={cn(
-                                                        "inline-flex items-center justify-center px-4 py-1.5 rounded-full text-sm font-bold bg-stone-100 text-stone-600 mb-4 transition-colors",
-                                                        isEven ? "group-hover:bg-gold-100 group-hover:text-gold-700" : "group-hover:bg-ayre-100 group-hover:text-ayre-700"
-                                                    )}>
-                                                        Año {event.year}
-                                                    </div>
-                                                    <h3 className="text-2xl font-heading font-bold text-stone-900 mb-3 group-hover:text-ayre-600 transition-colors">
-                                                        {event.title}
-                                                    </h3>
-                                                    <p className="text-stone-600 leading-relaxed text-base md:text-lg">
-                                                        {event.description}
-                                                    </p>
+                                            <div className="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-stone-100 hover:shadow-lg transition-all duration-300 group-hover:-translate-y-1 h-full block relative z-20">
+                                                <div className={cn(
+                                                    "inline-flex items-center justify-center px-4 py-1.5 rounded-full text-sm font-bold bg-stone-100 text-stone-600 mb-4 transition-colors",
+                                                    isEven ? "group-hover:bg-gold-100 group-hover:text-gold-700" : "group-hover:bg-ayre-100 group-hover:text-ayre-700"
+                                                )}>
+                                                    Año {event.year}
                                                 </div>
-
-                                                {/* Animated Image */}
-                                                {event.imageUrl && (
-                                                    <div className="mt-8 relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden shadow-inner transform group-hover:-translate-y-1 transition-all duration-500">
-                                                        <Image
-                                                            src={event.imageUrl}
-                                                            alt={event.title}
-                                                            fill
-                                                            className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                                        />
-                                                        {/* Subtle Overlay */}
-                                                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                                                    </div>
-                                                )}
-
+                                                <h3 className="text-2xl font-heading font-bold text-stone-900 mb-3 group-hover:text-ayre-600 transition-colors">
+                                                    {event.title}
+                                                </h3>
+                                                <p className="text-stone-600 leading-relaxed text-base md:text-lg">
+                                                    {event.description}
+                                                </p>
                                             </div>
                                         </ScrollReveal>
 
                                         {/* Línea conectora horizontal (Solo Desktop) */}
                                         <div className={cn(
-                                            "hidden md:block absolute top-1/2 -translate-y-1/2 w-12 h-1 bg-gradient-to-r from-transparent via-stone-200 to-transparent",
+                                            "hidden md:block absolute top-1/2 -translate-y-1/2 w-12 h-1 bg-gradient-to-r from-transparent via-stone-200 to-transparent z-0",
                                             isEven ? "right-0" : "left-0"
                                         )} />
                                     </div>
 
-                                    {/* Espacio vacío para equilibrar el lado opuesto en flex-row */}
-                                    <div className="hidden md:block w-[42.5%]" />
+                                    {/* Icono central / Marcador */}
+                                    <div className="absolute md:relative left-0 md:left-auto md:w-[15%] flex justify-center flex-shrink-0 z-20 md:order-2 top-0 md:top-auto pt-1 md:pt-0">
+                                        <ScrollReveal preset="zoom">
+                                            <div className={cn(
+                                                "w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center border-4 border-white shadow-lg transition-transform duration-500 group-hover:scale-125",
+                                                event.bgClass,
+                                                event.colorClass
+                                            )}>
+                                                <event.icon className="w-6 h-6 md:w-8 md:h-8" />
+                                            </div>
+                                        </ScrollReveal>
+                                    </div>
+
+                                    {/* Imagen lateral animada en el espacio opuesto */}
+                                    <div className={cn(
+                                        "hidden md:flex w-[42.5%] relative z-10 items-center",
+                                        isEven ? "md:order-3 md:pl-12 justify-start" : "md:order-1 md:pr-12 justify-end"
+                                    )}>
+                                        {event.imageUrl && (
+                                            <div className="relative w-[320px] lg:w-[400px] aspect-[4/3] rounded-3xl overflow-hidden shadow-soft transition-all duration-700 opacity-0 -translate-x-4 md:translate-x-0 group-hover:opacity-100 group-hover:shadow-2xl scale-90 group-hover:scale-100">
+                                                <Image
+                                                    src={event.imageUrl}
+                                                    alt={event.title}
+                                                    fill
+                                                    className="object-cover transition-transform duration-1000 scale-110 group-hover:scale-100"
+                                                />
+                                                <div className="absolute inset-0 bg-ayre-900/10 group-hover:bg-transparent transition-colors duration-500" />
+                                            </div>
+                                        )}
+                                    </div>
+
                                 </div>
                             );
                         })}
