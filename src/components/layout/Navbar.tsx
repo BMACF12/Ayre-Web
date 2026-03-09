@@ -15,6 +15,7 @@ const NAV_LINKS = [
     { name: "Servicios", path: ROUTES.SERVICIOS },
     { name: "Programas", path: ROUTES.PROGRAMAS },
     { name: "Equipo", path: ROUTES.EQUIPO },
+    { name: "Galería", path: ROUTES.GALERIA },
 ];
 
 export function Navbar() {
