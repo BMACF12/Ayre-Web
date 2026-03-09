@@ -68,7 +68,7 @@ export default function NosotrosPage() {
 
                             <div className="relative z-10 shrink-0">
                                 <Link
-                                    href={ROUTES.CONTACTO}
+                                    href={ROUTES.EQUIPO}
                                     className="inline-flex items-center gap-3 px-8 py-5 bg-white text-ayre-900 rounded-full font-bold shadow-xl hover:bg-ayre-50 hover:shadow-glow-light hover:-translate-y-1 transition-all duration-300 group text-lg"
                                 >
                                     Conocer a los Especialistas

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CalendarDays, Flag, Star, Heart, TrendingUp } from "lucide-react";
 import { ScrollReveal } from "@/components/animations";
@@ -14,6 +15,7 @@ const TIMELINE_EVENTS = [
         icon: Flag,
         colorClass: "text-ayre-600",
         bgClass: "bg-ayre-100 border-ayre-200",
+        imageUrl: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800&auto=format&fit=crop"
     },
     {
         year: "2020",
@@ -22,6 +24,7 @@ const TIMELINE_EVENTS = [
         icon: TrendingUp,
         colorClass: "text-gold-600",
         bgClass: "bg-gold-100 border-gold-200",
+        imageUrl: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=800&auto=format&fit=crop"
     },
     {
         year: "2022",
@@ -30,6 +33,7 @@ const TIMELINE_EVENTS = [
         icon: Star,
         colorClass: "text-ayre-600",
         bgClass: "bg-ayre-100 border-ayre-200",
+        imageUrl: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=800&auto=format&fit=crop"
     },
     {
         year: "2024",
@@ -38,6 +42,7 @@ const TIMELINE_EVENTS = [
         icon: Heart,
         colorClass: "text-gold-600",
         bgClass: "bg-gold-100 border-gold-200",
+        imageUrl: "https://images.unsplash.com/photo-1587652990400-30b0fb0010ca?q=80&w=800&auto=format&fit=crop"
     },
 ];
 
@@ -125,19 +130,38 @@ export function TimelineSection() {
                                             preset={isEven ? "slideLeft" : "slideRight"}
                                             amount={0.3}
                                         >
-                                            <div className="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-stone-100 hover:shadow-lg transition-all duration-300 group">
-                                                <div className={cn(
-                                                    "inline-flex items-center justify-center px-4 py-1.5 rounded-full text-sm font-bold bg-stone-100 text-stone-600 mb-4 transition-colors",
-                                                    isEven ? "group-hover:bg-gold-100 group-hover:text-gold-700" : "group-hover:bg-ayre-100 group-hover:text-ayre-700"
-                                                )}>
-                                                    Año {event.year}
+                                            <div className="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-stone-100 hover:shadow-lg transition-all duration-300 group overflow-hidden">
+
+                                                {/* Header & Description */}
+                                                <div className="relative z-10">
+                                                    <div className={cn(
+                                                        "inline-flex items-center justify-center px-4 py-1.5 rounded-full text-sm font-bold bg-stone-100 text-stone-600 mb-4 transition-colors",
+                                                        isEven ? "group-hover:bg-gold-100 group-hover:text-gold-700" : "group-hover:bg-ayre-100 group-hover:text-ayre-700"
+                                                    )}>
+                                                        Año {event.year}
+                                                    </div>
+                                                    <h3 className="text-2xl font-heading font-bold text-stone-900 mb-3 group-hover:text-ayre-600 transition-colors">
+                                                        {event.title}
+                                                    </h3>
+                                                    <p className="text-stone-600 leading-relaxed text-base md:text-lg">
+                                                        {event.description}
+                                                    </p>
                                                 </div>
-                                                <h3 className="text-2xl font-heading font-bold text-stone-900 mb-3 group-hover:text-ayre-600 transition-colors">
-                                                    {event.title}
-                                                </h3>
-                                                <p className="text-stone-600 leading-relaxed text-base md:text-lg">
-                                                    {event.description}
-                                                </p>
+
+                                                {/* Animated Image */}
+                                                {event.imageUrl && (
+                                                    <div className="mt-8 relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden shadow-inner transform group-hover:-translate-y-1 transition-all duration-500">
+                                                        <Image
+                                                            src={event.imageUrl}
+                                                            alt={event.title}
+                                                            fill
+                                                            className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                                        />
+                                                        {/* Subtle Overlay */}
+                                                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                                    </div>
+                                                )}
+
                                             </div>
                                         </ScrollReveal>
 
