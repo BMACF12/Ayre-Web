@@ -101,11 +101,8 @@ export function PedagogicalApproachSection() {
                             </div>
                         </ScrollReveal>
 
-                        {/* Bloque flotante decorativo con Framer Motion */}
-                        <motion.div
-                            style={{ y: translateY }}
-                            className="hidden lg:flex absolute -bottom-12 -right-12 bg-white p-6 rounded-2xl shadow-xl border border-stone-100 items-center gap-4 z-20"
-                        >
+                        {/* Bloque flotante decorativo con animación CSS similar a Inicio */}
+                        <div className="hidden lg:flex absolute -bottom-12 -right-12 z-20 bg-white/80 backdrop-blur-xl border border-white p-6 rounded-3xl shadow-soft items-center gap-4 animate-float">
                             <div className="w-14 h-14 bg-gold-100 text-gold-600 rounded-full flex items-center justify-center shrink-0">
                                 <Heart size={28} />
                             </div>
@@ -113,7 +110,7 @@ export function PedagogicalApproachSection() {
                                 <p className="text-sm text-stone-500 font-medium">Prioridad Absoluta</p>
                                 <p className="text-lg font-bold text-stone-900 font-heading">El Bienestar Emocional</p>
                             </div>
-                        </motion.div>
+                        </div>
                     </div>
 
                     {/* Columna Derecha: Pilares Grid */}
