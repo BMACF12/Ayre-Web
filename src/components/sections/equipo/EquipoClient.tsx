@@ -36,6 +36,7 @@ function TeamFlipCard({ member, index }: { member: MiembroEquipo, index: number 
                         className={cn(
                             "absolute inset-0 w-full h-full rounded-[2rem] overflow-hidden bg-white shadow-soft border border-stone-100 flex flex-col [backface-visibility:hidden]",
                             // La cara delantera siempre está en 0 grados
+                            isFlipped ? "pointer-events-none" : "pointer-events-auto"
                         )}
                     >
                         {/* Imagen - Mitad superior */}
@@ -82,7 +83,8 @@ function TeamFlipCard({ member, index }: { member: MiembroEquipo, index: number 
                         className={cn(
                             "absolute inset-0 w-full h-full rounded-[2rem] bg-ayre-950 text-stone-100 shadow-soft-xl overflow-y-auto overflow-x-hidden [backface-visibility:hidden] flex flex-col",
                             // La cara trasera empieza girada 180°
-                            "[transform:rotateY(180deg)] custom-scrollbar"
+                            "[transform:rotateY(180deg)] custom-scrollbar",
+                            !isFlipped ? "pointer-events-none" : "pointer-events-auto"
                         )}
                     >
                         <div className="p-8 flex flex-col min-h-full">

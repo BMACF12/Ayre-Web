@@ -103,6 +103,9 @@ export interface Testimonio {
 export interface GaleriaItem {
     id: string;
     imageUrl: string;
-    category: string;
+    category: "Instalaciones" | "Terapias" | "Eventos" | "Programas";
+    title: string;
+    description?: string;
     altText: string;
+    date?: string;
 }
