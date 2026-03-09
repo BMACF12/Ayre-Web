@@ -64,10 +64,19 @@ export interface Programa {
 export interface MiembroEquipo {
     id: string;
     name: string;
-    role: string;
-    specialty: string;
+    role: string;           // Ej: "Directora Clínica", "Terapeuta Senior"
+    specialty: string;      // Ej: "Neuropsicología Infantil", "Fisioterapia Deportiva"
     photoUrl: string;
-    bio: string;
+    shortBio: string;       // Resumen breve de 1 o 2 líneas para tarjetas
+    fullBio: string;        // Trayectoria completa y detallada
+    qualifications: string[]; // Lista de títulos o certificaciones clave
+    experienceYears?: number;
+    quote?: string;         // Frase o filosofía de trabajo personal
+    socials?: {
+        linkedin?: string;
+        instagram?: string;
+        email?: string;
+    };
 }
 
 // ─── Noticias / Blog ─────────────────────────────────────────────
