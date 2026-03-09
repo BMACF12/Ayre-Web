@@ -157,7 +157,7 @@ export default function ContactoPage() {
                         <div className="relative w-full h-[500px] md:h-[600px] rounded-[2.5rem] overflow-hidden shadow-soft-xl border-[8px] border-stone-50 group bg-stone-100">
                             {/* Iframe del Mapa */}
                             <iframe
-                                src="https://maps.google.com/maps?q=-0.0944332,-78.4434332&t=&z=16&ie=UTF8&iwloc=&output=embed&hl=es"
+                                src="https://maps.google.com/maps?q=AYRE+Centro+de+Desarrollo+Integral,-0.0949028,-78.443514&t=&z=16&ie=UTF8&iwloc=&output=embed&hl=es"
                                 width="100%"
                                 height="100%"
                                 style={{ border: 0 }}
@@ -178,10 +178,10 @@ export default function ContactoPage() {
                                         Nuestra Ubicación
                                     </h4>
                                     <p className="text-stone-600 text-sm leading-relaxed mb-4">
-                                        ESMAQ (Escuela Superior Militar de Aviación Cosme Rennella B.)
+                                        AYRE Centro de Desarrollo Integral<br />(Av. Carlos Mantilla)
                                     </p>
                                     <a
-                                        href="https://www.google.com/maps/place/ESMAQ/@-0.0944332,-78.4434332,17z"
+                                        href="https://maps.app.goo.gl/WjGySUfYh59JvRjD8"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 bg-ayre-500 text-white rounded-full text-sm font-semibold hover:bg-ayre-600 shadow-soft hover:shadow-glow-green hover:-translate-y-0.5 transition-all duration-300"

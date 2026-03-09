@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
         phone: "098 330 8332",
         phone2: "096 875 5523",
         address: "Av Carlos Mantilla Oe7-177 y Miami",
-        mapUrl: "https://maps.app.goo.gl/NieAMvw5T1pVhiWL8",
+        mapUrl: "https://maps.app.goo.gl/WjGySUfYh59JvRjD8",
     },
     schedule: {
         weekdays: "Lunes a Viernes: 8:00 AM - 5:00 PM",
