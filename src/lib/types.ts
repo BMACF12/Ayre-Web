@@ -84,10 +84,17 @@ export interface Noticia {
     id: string;
     slug: string;
     title: string;
-    date: string; // ISO 8601 u otro formato normalizado
-    content: string;
+    date: string;          // Ej: "12 de Octubre, 2024"
+    excerpt: string;       // Resumen cautivador para la tarjeta
+    content: string;       // Contenido completo de la noticia (puede contener HTML simple y saltos de línea)
     coverImage: string;
-    author?: string;
+    author: {
+        name: string;
+        role: string;
+        avatar?: string;
+    };
+    category: "Psicología" | "Fisioterapia" | "Estimulación" | "Crianza" | "Novedades";
+    readTime: number;      // Tiempo estimado de lectura en minutos
 }
 
 // ─── Testimonios ─────────────────────────────────────────────────
