@@ -51,7 +51,6 @@ export function Footer() {
                             <li><Link href={ROUTES.HOME} className="hover:text-white transition-colors">Inicio</Link></li>
                             <li><Link href={ROUTES.NOSOTROS} className="hover:text-white transition-colors">Nosotros</Link></li>
                             <li><Link href={ROUTES.SERVICIOS} className="hover:text-white transition-colors">Servicios</Link></li>
-                            <li><Link href={ROUTES.PROGRAMAS} className="hover:text-white transition-colors">Programas</Link></li>
                             <li><Link href={ROUTES.EQUIPO} className="hover:text-white transition-colors">Nuestro Equipo</Link></li>
                             <li><Link href={ROUTES.GALERIA} className="hover:text-white transition-colors">Galería</Link></li>
                             <li><Link href={ROUTES.CONTACTO} className="hover:text-white transition-colors">Contacto</Link></li>

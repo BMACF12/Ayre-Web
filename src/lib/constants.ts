@@ -34,9 +34,7 @@ export const ROUTES = {
     HOME: "/",
     NOSOTROS: "/nosotros",
     SERVICIOS: "/servicios",
-    PROGRAMAS: "/programas",
     EQUIPO: "/equipo",
     GALERIA: "/galeria",
-    NOTICIAS: "/noticias",
     CONTACTO: "/contacto",
 };
