@@ -25,7 +25,7 @@ export default function NosotrosPage() {
                             <Users2 size={18} />
                             <span>Sobre Nosotros</span>
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-8 leading-tight">
+                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-8 leading-tight text-white">
                             Conoce a Tu <br className="hidden md:block" />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f9973e] to-[#bca688] pr-[0.3em]">
                                 Familia
