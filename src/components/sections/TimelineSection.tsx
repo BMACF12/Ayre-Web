@@ -53,7 +53,7 @@ export function TimelineSection() {
     const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
     return (
-        <section className="section overflow-hidden relative py-24">
+        <section className="section overflow-hidden relative py-12 md:py-16">
             {/* Decoraciones de fondo */}
             <div className="absolute left-[-10%] top-[20%] w-96 h-96 bg-ayre-200/30 rounded-full blur-[100px] pointer-events-none" />
             <div className="absolute right-[-10%] bottom-[10%] w-96 h-96 bg-gold-200/30 rounded-full blur-[100px] pointer-events-none" />

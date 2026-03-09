@@ -32,7 +32,7 @@ const VALORES = [
 
 export function MisionVisionSection() {
     return (
-        <section className="section relative block overflow-hidden py-24">
+        <section className="section relative block overflow-hidden py-12 md:py-16">
             <div className="container-ayre">
                 {/* ─── Misión y Visión (Side by Side) ────────────────────────── */}
                 <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-20 lg:mb-32">

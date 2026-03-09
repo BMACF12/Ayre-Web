@@ -16,7 +16,7 @@ export default function NosotrosPage() {
     return (
         <main className="min-h-screen bg-stone-50">
             {/* ─── Hero Section Nosotros ────────────────────────────────────────────── */}
-            <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-ayre-950 text-white">
+            <section className="relative pt-32 pb-12 lg:pt-40 lg:pb-16 overflow-hidden bg-ayre-950 text-white">
                 <div className="absolute right-0 bottom-0 w-full h-[500px] bg-[radial-gradient(circle_at_bottom_right,rgba(249,115,22,0.15),transparent_50%)] pointer-events-none" />
 
                 <div className="container-ayre relative z-10 text-center max-w-4xl mx-auto">
@@ -48,7 +48,7 @@ export default function NosotrosPage() {
             <MisionVisionSection />
 
             {/* CTA Final */}
-            <section className="bg-transparent py-20 border-t border-stone-200">
+            <section className="bg-transparent py-12 md:py-16 border-t border-stone-200">
                 <div className="container-ayre text-center max-w-2xl mx-auto">
                     <ScrollReveal preset="zoom">
                         <h2 className="text-3xl font-heading font-bold text-stone-900 mb-6">

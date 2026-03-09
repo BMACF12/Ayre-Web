@@ -47,7 +47,7 @@ export function PedagogicalApproachSection() {
     const translateY = useTransform(scrollYProgress, [0, 1], [50, -50]);
 
     return (
-        <section ref={sectionRef} className="py-24 relative overflow-hidden">
+        <section ref={sectionRef} className="py-12 md:py-16 relative overflow-hidden">
             {/* Elementos decorativos de fondo unificados con el resto de secciones */}
             <div className="absolute left-[-5%] top-[10%] w-96 h-96 bg-ayre-200/30 rounded-full blur-[100px] pointer-events-none" />
             <div className="absolute right-[-5%] bottom-[10%] w-96 h-96 bg-gold-200/30 rounded-full blur-[100px] pointer-events-none" />
@@ -89,7 +89,7 @@ export function PedagogicalApproachSection() {
                                     Comprendemos que recibir un diagnóstico es solo el punto de partida. En AYRE, traducimos reportes médicos y evaluaciones complejas en un plan de acción claro, estructurado y comprensible para toda la familia.
                                 </p>
                                 <ul className="space-y-4 relative z-10">
-                                    {['Metas claras y medibles', 'Planes de transición a casa y escuela', 'Reevaluación constante del progreso'].map((item, i) => (
+                                    {['Metas claras y medibles', 'Planes de transición a casa y escuela', 'Reevaluación del progreso'].map((item, i) => (
                                         <li key={i} className="flex items-center gap-3 text-stone-700 font-medium">
                                             <div className="w-6 h-6 rounded-full bg-ayre-100 flex items-center justify-center text-ayre-600 shrink-0">
                                                 <CheckCircle2 size={14} />
