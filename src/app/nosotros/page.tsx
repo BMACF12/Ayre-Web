@@ -3,7 +3,7 @@ import { TimelineSection } from "@/components/sections/TimelineSection";
 import { FadeIn, ScrollReveal } from "@/components/animations";
 import { MisionVisionSection } from "@/components/sections/MisionVisionSection";
 import { PedagogicalApproachSection } from "@/components/sections/PedagogicalApproachSection";
-import { Users2 } from "lucide-react";
+import { Users2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ROUTES } from "@/lib/constants";
 
@@ -47,22 +47,38 @@ export default function NosotrosPage() {
             {/* ─── Misión y Valores ─────────────────────────────────────────────── */}
             <MisionVisionSection />
 
-            {/* CTA Final */}
-            <section className="bg-transparent py-12 md:py-16 border-t border-stone-200">
-                <div className="container-ayre text-center max-w-2xl mx-auto">
-                    <ScrollReveal preset="zoom">
-                        <h2 className="text-3xl font-heading font-bold text-stone-900 mb-6">
-                            ¿Listo para ser parte de nuestra historia?
-                        </h2>
-                        <p className="text-stone-600 mb-8">
-                            Da el primer paso hacia tu bienestar o el de los tuyos. Nuestro equipo interdisciplinario está listo para atenderte.
-                        </p>
-                        <Link
-                            href={ROUTES.CONTACTO}
-                            className="inline-flex items-center px-8 py-4 bg-ayre-600 text-white rounded-full font-bold shadow-lg hover:bg-ayre-700 hover:shadow-glow hover:-translate-y-1 transition-all group"
-                        >
-                            Conocer a los Especialistas
-                        </Link>
+            {/* CTA Final Mejorado visualmente */}
+            <section className="py-16 md:py-24 relative overflow-hidden">
+                <div className="container-ayre relative z-10">
+                    <ScrollReveal preset="fadeUp">
+                        <div className="bg-ayre-900 rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-16 lg:p-20 relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-12 text-center md:text-left">
+
+                            {/* Elementos decorativos internos */}
+                            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-ayre-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+                            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-gold-400/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/4 pointer-events-none" />
+
+                            <div className="max-w-2xl relative z-10">
+                                <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white mb-6 leading-tight">
+                                    ¿Listo para ser parte de <span className="text-ayre-300">nuestra historia?</span>
+                                </h2>
+                                <p className="text-ayre-100/90 text-lg md:text-xl leading-relaxed mb-0">
+                                    Da el primer paso hacia tu bienestar o el de los tuyos. Nuestro equipo interdisciplinario está listo para recibirte con los brazos abiertos.
+                                </p>
+                            </div>
+
+                            <div className="relative z-10 shrink-0">
+                                <Link
+                                    href={ROUTES.CONTACTO}
+                                    className="inline-flex items-center gap-3 px-8 py-5 bg-white text-ayre-900 rounded-full font-bold shadow-xl hover:bg-ayre-50 hover:shadow-glow-light hover:-translate-y-1 transition-all duration-300 group text-lg"
+                                >
+                                    Conocer a los Especialistas
+                                    <div className="w-8 h-8 rounded-full bg-ayre-100 flex items-center justify-center text-ayre-600 group-hover:bg-ayre-600 group-hover:text-white transition-colors">
+                                        <ArrowRight size={18} className="transform group-hover:translate-x-0.5 transition-transform" />
+                                    </div>
+                                </Link>
+                            </div>
+
+                        </div>
                     </ScrollReveal>
                 </div>
             </section>
