@@ -9,10 +9,6 @@ import { ROUTES } from "@/lib/constants";
 export function FinalCTASection() {
     return (
         <section className="section !pt-0 relative overflow-hidden bg-stone-50">
-            {/* Esferas decorativas de fondo */}
-            <div className="absolute -left-[10%] bottom-0 w-[500px] h-[500px] bg-ayre-100/40 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute -right-[10%] top-0 w-[500px] h-[500px] bg-gold-100/30 rounded-full blur-[120px] pointer-events-none" />
-
             <div className="container-ayre relative z-10">
                 <div className="max-w-5xl mx-auto">
                     <ScrollReveal>
