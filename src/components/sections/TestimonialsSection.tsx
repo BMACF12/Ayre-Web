@@ -60,11 +60,11 @@ export function TestimonialsSection() {
     const prev = () => setCurrentIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
 
     return (
-        <section className="section relative overflow-hidden bg-ayre-950 py-24">
+        <section className="section relative overflow-hidden bg-stone-50 py-24">
             {/* Decoraciones de fondo */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(14,165,233,0.15),transparent_60%)] pointer-events-none" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(249,115,22,0.10),transparent_60%)] pointer-events-none" />
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ayre-500/30 to-transparent" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(14,165,233,0.07),transparent_60%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(249,115,22,0.05),transparent_60%)] pointer-events-none" />
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-stone-200 to-transparent" />
 
             <div className="container-ayre relative z-10">
 
@@ -72,13 +72,13 @@ export function TestimonialsSection() {
                 <ScrollReveal>
                     <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                         <div>
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-ayre-300 text-sm font-semibold mb-5">
-                                <Heart size={14} className="fill-ayre-400 text-ayre-400" />
+                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ayre-50 border border-ayre-100 text-ayre-700 text-sm font-semibold mb-5">
+                                <Heart size={14} className="fill-ayre-500 text-ayre-500" />
                                 <span>Comunidad AYRE</span>
                             </div>
-                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight">
+                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-stone-900 leading-tight">
                                 Historias que nos{" "}
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-ayre-400 to-ayre-200">
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-ayre-600 to-ayre-400">
                                     llenan de propósito
                                 </span>
                             </h2>
@@ -87,17 +87,17 @@ export function TestimonialsSection() {
                         <div className="flex items-center gap-3 shrink-0">
                             <button
                                 onClick={prev}
-                                className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:bg-white hover:text-ayre-900 transition-all duration-300"
+                                className="w-12 h-12 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-500 hover:bg-ayre-500 hover:text-white hover:border-ayre-500 transition-all duration-300 shadow-sm"
                                 aria-label="Anterior"
                             >
                                 <ArrowLeft size={20} />
                             </button>
-                            <span className="text-white/40 font-mono text-sm tabular-nums">
+                            <span className="text-stone-400 font-mono text-sm tabular-nums">
                                 {String(currentIndex + 1).padStart(2, "0")} / {String(TESTIMONIALS.length).padStart(2, "0")}
                             </span>
                             <button
                                 onClick={next}
-                                className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:bg-white hover:text-ayre-900 transition-all duration-300"
+                                className="w-12 h-12 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-500 hover:bg-ayre-500 hover:text-white hover:border-ayre-500 transition-all duration-300 shadow-sm"
                                 aria-label="Siguiente"
                             >
                                 <ArrowRight size={20} />
@@ -115,7 +115,7 @@ export function TestimonialsSection() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -24 }}
                             transition={{ duration: 0.45, ease: "easeInOut" }}
-                            className="grid lg:grid-cols-[320px_1fr] gap-0 rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl"
+                            className="grid lg:grid-cols-[320px_1fr] gap-0 rounded-[2rem] overflow-hidden border border-stone-200 shadow-xl"
                         >
                             {/* Columna izquierda: Foto + Info */}
                             <div className={`relative flex flex-col items-center justify-center p-10 bg-gradient-to-br ${current.color} text-white text-center`}>
@@ -150,9 +150,9 @@ export function TestimonialsSection() {
                             </div>
 
                             {/* Columna derecha: Texto */}
-                            <div className="bg-white/[0.04] backdrop-blur-sm border-l border-white/10 p-10 md:p-14 flex flex-col justify-center">
-                                <Quote size={48} className="text-white/10 mb-6 -ml-1" />
-                                <p className="text-xl md:text-2xl lg:text-3xl text-white/90 font-heading leading-relaxed font-medium">
+                            <div className="bg-white border-l border-stone-100 p-10 md:p-14 flex flex-col justify-center">
+                                <Quote size={48} className="text-ayre-100 mb-6 -ml-1" />
+                                <p className="text-xl md:text-2xl lg:text-3xl text-stone-700 font-heading leading-relaxed font-medium">
                                     "{current.content}"
                                 </p>
                             </div>
@@ -167,8 +167,8 @@ export function TestimonialsSection() {
                                 onClick={() => setCurrentIndex(i)}
                                 className={`relative flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 border ${
                                     i === currentIndex
-                                        ? "bg-white text-ayre-900 border-white shadow-lg scale-105"
-                                        : "bg-white/5 text-white/50 border-white/10 hover:bg-white/10 hover:text-white/80"
+                                        ? "bg-ayre-600 text-white border-ayre-600 shadow-md scale-105"
+                                        : "bg-white text-stone-500 border-stone-200 hover:border-ayre-200 hover:text-ayre-600"
                                 }`}
                             >
                                 <img
