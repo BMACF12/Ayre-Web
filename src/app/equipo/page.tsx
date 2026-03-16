@@ -19,11 +19,11 @@ export default function EquipoPage() {
 
                 <div className="container-ayre relative z-10 text-center max-w-4xl mx-auto">
                     <FadeIn>
-                        <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-orange-300 text-sm font-semibold mb-6 uppercase tracking-wider">
+                        <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-orange-200 text-sm font-semibold mb-6">
                             Profesionales con Vocación
                         </div>
                         <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-8 leading-tight text-white">
-                            Conoce a Tu <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-ayre-300">
+                            Conoce a tu <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-ayre-300">
                                 Familia AYRE
                             </span>
                         </h1>
