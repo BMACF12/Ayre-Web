@@ -17,7 +17,7 @@ export default function NosotrosPage() {
         <main className="min-h-screen bg-stone-50">
             {/* ─── Hero Section Nosotros ────────────────────────────────────────────── */}
             <section className="relative pt-32 pb-12 lg:pt-40 lg:pb-16 overflow-hidden bg-ayre-950 text-white">
-                <div className="absolute right-0 bottom-0 w-full h-[500px] bg-[radial-gradient(circle_at_bottom_right,rgba(249,115,22,0.15),transparent_50%)] pointer-events-none" />
+                {/* Fondo limpio y profundo sin destellos que distraigan */}
 
                 <div className="container-ayre relative z-10 text-center max-w-4xl mx-auto">
                     <FadeIn>
@@ -55,10 +55,7 @@ export default function NosotrosPage() {
                 <div className="container-ayre relative z-10">
                     <ScrollReveal preset="fadeUp">
                         <div className="bg-ayre-900 rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-16 lg:p-20 relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-12 text-center md:text-left">
-
-                            {/* Elementos decorativos internos */}
-                            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-ayre-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-                            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-gold-400/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/4 pointer-events-none" />
+                            {/* Eliminamos los elementos decorativos internos que causaban cambios de tono */}
 
                             <div className="max-w-2xl relative z-10">
                                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white mb-6 leading-tight">
