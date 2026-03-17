@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/lib/constants";
 
@@ -91,10 +91,9 @@ export function Navbar() {
                     <div className="hidden md:block flex-shrink-0">
                         <Link
                             href={ROUTES.CONTACTO}
-                            className="inline-flex items-center justify-center gap-2 px-6 py-2 bg-white text-stone-900 rounded-full text-sm font-bold hover:bg-ayre-50 hover:text-ayre-600 transition-all shadow-soft group"
+                            className="inline-flex items-center justify-center px-6 py-2 bg-white text-stone-900 rounded-full text-sm font-bold hover:bg-ayre-50 hover:text-ayre-600 transition-all shadow-soft group"
                         >
                             Contáctanos
-                            <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
                         </Link>
                     </div>
 
@@ -138,10 +137,9 @@ export function Navbar() {
                             <Link
                                 href={ROUTES.CONTACTO}
                                 onClick={() => setIsMobileMenuOpen(false)}
-                                className="mt-4 inline-flex items-center justify-center gap-2 px-6 py-4 bg-white text-stone-900 rounded-full font-bold shadow-soft"
+                                className="mt-4 inline-flex items-center justify-center px-6 py-4 bg-white text-stone-900 rounded-full font-bold shadow-soft"
                             >
                                 Contáctanos
-                                <ArrowRight size={20} />
                             </Link>
                         </div>
                     </motion.div>
