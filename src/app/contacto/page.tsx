@@ -22,7 +22,7 @@ export default function ContactoPage() {
                             <Send size={18} />
                             <span>Contacto</span>
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-8 leading-tight">
+                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-8 leading-tight text-white">
                             Hablemos de <br className="hidden md:block" />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-ayre-400 to-ayre-200">
                                 tu bienestar
