@@ -9,14 +9,15 @@ import { ROUTES } from "@/lib/constants";
 export function FinalCTASection() {
     return (
         <section className="section !pt-0 relative overflow-hidden bg-stone-50">
+            {/* Decoraciones de fondo de sección para continuidad con testimonios */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(14,165,233,0.07),transparent_60%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(249,115,22,0.05),transparent_60%)] pointer-events-none" />
+
             <div className="container-ayre relative z-10">
                 <div className="max-w-5xl mx-auto">
                     <ScrollReveal>
                         <div className="relative bg-ayre-900 rounded-[2.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl">
-                            {/* Destellos decorativos internos */}
-                            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-ayre-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-                            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-gold-400/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/4 pointer-events-none" />
-
+                            {/* Eliminamos los orbs internos que causaban la diferencia de tono */}
                             <div className="relative z-10 px-8 py-16 md:px-16 md:py-24 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
 
                                 {/* Columna de Texto */}
