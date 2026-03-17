@@ -12,8 +12,7 @@ export default function GaleriaPage() {
         <main className="min-h-screen bg-stone-50">
             {/* ─── Hero Section Galería ────────────────────────────────────────────── */}
             <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-ayre-950 text-white">
-                <div className="absolute right-0 top-0 w-full h-[500px] bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.1),transparent_60%)] pointer-events-none" />
-                <div className="absolute left-0 bottom-0 w-full h-[500px] bg-[radial-gradient(circle_at_bottom_left,rgba(249,115,22,0.1),transparent_50%)] pointer-events-none" />
+                {/* Fondo limpio y uniforme sin cambios de tono */}
 
                 <div className="container-ayre relative z-10 text-center max-w-4xl mx-auto">
                     <FadeIn>
