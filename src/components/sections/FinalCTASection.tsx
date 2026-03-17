@@ -18,6 +18,7 @@ export function FinalCTASection() {
                             <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-gold-400/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/4 pointer-events-none" />
 
                             <div className="relative z-10 px-8 py-16 md:px-16 md:py-24 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
+
                                 {/* Columna de Texto */}
                                 <div className="text-left">
                                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-ayre-200 text-sm font-semibold mb-6 backdrop-blur-sm">
@@ -57,14 +58,14 @@ export function FinalCTASection() {
 
                                 {/* Columna Visual / Card Decorativa */}
                                 <FadeIn delay={0.2} className="hidden lg:block">
-                                    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 relative">
-                                        <div className="absolute -top-6 -right-6 w-16 h-16 bg-gold-500 rounded-2xl flex items-center justify-center shadow-lg transform rotate-12">
+                                    <div className="relative p-2">
+                                        <div className="absolute -top-6 -right-6 w-16 h-16 bg-gold-500 rounded-2xl flex items-center justify-center shadow-lg transform rotate-12 z-10">
                                             <Sparkles size={32} className="text-white" />
                                         </div>
 
                                         <div className="space-y-6">
                                             <div className="flex items-center gap-4">
-                                                <div className="w-12 h-12 rounded-full bg-ayre-500 flex items-center justify-center text-white shrink-0">
+                                                <div className="w-12 h-12 rounded-full bg-ayre-500/60 border border-ayre-400/30 flex items-center justify-center text-white shrink-0">
                                                     <Heart size={24} />
                                                 </div>
                                                 <div>
@@ -73,7 +74,7 @@ export function FinalCTASection() {
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-4">
-                                                <div className="w-12 h-12 rounded-full bg-gold-500 flex items-center justify-center text-white shrink-0">
+                                                <div className="w-12 h-12 rounded-full bg-gold-500/60 border border-gold-400/30 flex items-center justify-center text-white shrink-0">
                                                     <Calendar size={24} />
                                                 </div>
                                                 <div>

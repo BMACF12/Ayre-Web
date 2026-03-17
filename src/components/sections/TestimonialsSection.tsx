@@ -60,7 +60,7 @@ export function TestimonialsSection() {
     const prev = () => setCurrentIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
 
     return (
-        <section className="section relative overflow-hidden bg-stone-50 py-24">
+        <section className="section relative overflow-hidden bg-stone-50">
             {/* Decoraciones de fondo */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(14,165,233,0.07),transparent_60%)] pointer-events-none" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(249,115,22,0.05),transparent_60%)] pointer-events-none" />
@@ -165,11 +165,10 @@ export function TestimonialsSection() {
                             <button
                                 key={t.id}
                                 onClick={() => setCurrentIndex(i)}
-                                className={`relative flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 border ${
-                                    i === currentIndex
-                                        ? "bg-ayre-600 text-white border-ayre-600 shadow-md scale-105"
-                                        : "bg-white text-stone-500 border-stone-200 hover:border-ayre-200 hover:text-ayre-600"
-                                }`}
+                                className={`relative flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 border ${i === currentIndex
+                                    ? "bg-ayre-600 text-white border-ayre-600 shadow-md scale-105"
+                                    : "bg-white text-stone-500 border-stone-200 hover:border-ayre-200 hover:text-ayre-600"
+                                    }`}
                             >
                                 <img
                                     src={t.image}
