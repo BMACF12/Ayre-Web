@@ -35,8 +35,7 @@ export function ServiciosList({ initialServices }: ServiciosListProps) {
 
     return (
         <section className="section bg-white relative">
-            {/* Decors sutiles */}
-            <div className="absolute left-0 top-0 w-full h-[500px] bg-gradient-to-b from-ayre-50/50 to-transparent pointer-events-none" />
+            {/* Fondo limpio y uniforme sin variaciones de tono */}
 
             <div className="container-ayre relative z-10">
                 {/* Header // Título */}
