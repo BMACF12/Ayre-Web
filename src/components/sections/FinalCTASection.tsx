@@ -9,9 +9,7 @@ import { ROUTES } from "@/lib/constants";
 export function FinalCTASection() {
     return (
         <section className="section !pt-0 relative overflow-hidden bg-stone-50">
-            {/* Decoraciones de fondo de sección para continuidad con testimonios */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(14,165,233,0.07),transparent_60%)] pointer-events-none" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(249,115,22,0.05),transparent_60%)] pointer-events-none" />
+            {/* Fondo limpio y uniforme para evitar cambios de tono con las secciones superiores */}
 
             <div className="container-ayre relative z-10">
                 <div className="max-w-5xl mx-auto">
@@ -58,35 +56,36 @@ export function FinalCTASection() {
                                 </div>
 
                                 {/* Columna Visual / Card Decorativa */}
-                                <FadeIn delay={0.2} className="hidden lg:block">
-                                    <div className="relative p-2">
-                                        <div className="absolute -top-6 -right-6 w-16 h-16 bg-gold-500 rounded-2xl flex items-center justify-center shadow-lg transform rotate-12 z-10">
+                                <FadeIn delay={0.2} className="hidden lg:block h-full">
+                                    <div className="relative h-full flex flex-col justify-center">
+                                        <div className="absolute -top-10 -right-4 w-16 h-16 bg-gradient-to-br from-gold-400 to-gold-600 rounded-2xl flex items-center justify-center shadow-lg transform rotate-12 z-20 animate-float">
                                             <Sparkles size={32} className="text-white" />
                                         </div>
 
-                                        <div className="space-y-6">
-                                            <div className="flex items-center gap-4">
-                                                <div className="w-12 h-12 rounded-full bg-ayre-500/60 border border-ayre-400/30 flex items-center justify-center text-white shrink-0">
-                                                    <Heart size={24} />
+                                        <div className="relative z-10 bg-white/5 backdrop-blur-md border border-white/10 rounded-[2.5rem] p-8 space-y-8">
+                                            <div className="flex items-center gap-5 group/item">
+                                                <div className="w-14 h-14 rounded-2xl bg-ayre-500/20 border border-ayre-400/20 flex items-center justify-center text-ayre-200 shrink-0 transition-all duration-300 group-hover/item:bg-ayre-500/30 group-hover/item:scale-110">
+                                                    <Heart size={28} className="fill-ayre-400/20" />
                                                 </div>
                                                 <div>
-                                                    <p className="text-white font-bold">Atención Humana</p>
-                                                    <p className="text-ayre-200 text-sm">Empatía en cada sesión</p>
-                                                </div>
-                                            </div>
-                                            <div className="flex items-center gap-4">
-                                                <div className="w-12 h-12 rounded-full bg-gold-500/60 border border-gold-400/30 flex items-center justify-center text-white shrink-0">
-                                                    <Calendar size={24} />
-                                                </div>
-                                                <div>
-                                                    <p className="text-white font-bold">Horarios Flexibles</p>
-                                                    <p className="text-ayre-200 text-sm">Nos adaptamos a tu tiempo</p>
+                                                    <p className="text-white font-heading font-bold text-lg">Atención Humana</p>
+                                                    <p className="text-ayre-200/70 text-sm">Empatía en cada sesión realizada</p>
                                                 </div>
                                             </div>
 
-                                            <div className="pt-6 border-t border-white/10">
-                                                <p className="text-ayre-100 italic text-sm">
-                                                    "En AYRE no solo tratamos pacientes, acompañamos historias de vida."
+                                            <div className="flex items-center gap-5 group/item">
+                                                <div className="w-14 h-14 rounded-2xl bg-gold-500/20 border border-gold-400/20 flex items-center justify-center text-gold-300 shrink-0 transition-all duration-300 group-hover/item:bg-gold-500/30 group-hover/item:scale-110">
+                                                    <Calendar size={28} />
+                                                </div>
+                                                <div>
+                                                    <p className="text-white font-heading font-bold text-lg">Horarios Flexibles</p>
+                                                    <p className="text-ayre-200/70 text-sm">Nos adaptamos a tu ritmo y tiempo</p>
+                                                </div>
+                                            </div>
+
+                                            <div className="pt-6 border-t border-white/5">
+                                                <p className="text-ayre-100/60 italic text-sm leading-relaxed">
+                                                    "En AYRE no solo tratamos pacientes, acompañamos historias de vida con ciencia y amor."
                                                 </p>
                                             </div>
                                         </div>
