@@ -3,8 +3,13 @@ import { FadeIn } from "@/components/animations";
 import { EquipoClient } from "@/components/sections/equipo/EquipoClient";
 
 export const metadata: Metadata = {
-    title: "Nuestro Equipo | Centro AYRE",
-    description: "Conoce a nuestro equipo multidisciplinario de psicólogos, fisioterapeutas y psicopedagogos especializados en desarrollo infantil integral.",
+    title: "Nuestro Equipo | Expertos en Desarrollo Infantil en Quito",
+    description: "Conoce a los profesionales de Centro AYRE. Contamos con psicólogos, fisioterapeutas y educadores especialistas en Quito, comprometidos con el bienestar de tu familia.",
+    openGraph: {
+        title: "Profesionales de Salud y Desarrollo Infantil | Centro AYRE Quito",
+        description: "Nuestro equipo multidisciplinario combina experiencia científica y calidad humana para ofrecer la mejor terapia psicológica y física infantil.",
+        url: "/equipo",
+    }
 };
 
 export default function EquipoPage() {

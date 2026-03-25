@@ -28,8 +28,21 @@ export function generateMetadata({ params }: Props): Metadata {
     }
 
     return {
-        title: `${service.title} | Especialidades | Centro AYRE`,
-        description: service.shortDescription,
+        title: `${service.title} Infantil y Adultos en Quito | Centro AYRE`,
+        description: `${service.shortDescription} Agenda tu cita presencial en nuestras instalaciones en Quito.`,
+        openGraph: {
+            title: `${service.title} en Quito | Centro AYRE`,
+            description: service.shortDescription,
+            url: `/servicios/${service.slug}`,
+            images: [
+                {
+                    url: service.image,
+                    width: 800,
+                    height: 600,
+                    alt: `Terapia de ${service.title} en Centro AYRE Quito`,
+                }
+            ]
+        }
     };
 }
 

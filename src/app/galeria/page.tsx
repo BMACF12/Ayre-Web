@@ -3,8 +3,13 @@ import { FadeIn } from "@/components/animations";
 import { GaleriaClient } from "@/components/sections/galeria/GaleriaClient";
 
 export const metadata: Metadata = {
-    title: "Galería de Instalaciones y Terapias | Centro AYRE",
-    description: "Explora visualmente nuestro centro, salas de rehabilitación, gimnasio terapéutico y el ambiente cálido de nuestras sesiones grupales e individuales.",
+    title: "Nuestras Instalaciones | Centro AYRE Quito",
+    description: "Conoce los espacios del Centro AYRE en Quito: gimnasio terapéutico, salas de psicología e hidroterapia diseñados para el bienestar infantil y familiar seguro.",
+    openGraph: {
+        title: "Galería de Instalaciones y Terapias | Centro AYRE",
+        description: "Recorre visualmente nuestras clínicas modernas y los espacios donde niños, adolescentes y adultos de Quito reciben sus terapias.",
+        url: "/galeria",
+    }
 };
 
 export default function GaleriaPage() {

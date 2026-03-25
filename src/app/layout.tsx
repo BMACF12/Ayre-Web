@@ -23,23 +23,27 @@ const poppins = Poppins({
 
 // ─── Metadatos base del sitio ────────────────────────────────────
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ayre.com"), // TODO: Reemplazar con el dominio oficial
+  metadataBase: new URL("https://centroayre.com"), // Usar el dominio real de producción
   title: {
-    default: "Centro AYRE — Bienestar y Salud Integral",
+    default: "Centro AYRE | Desarrollo Infantil, Psicología y Rehabilitación en Quito",
     template: "%s | Centro AYRE",
   },
   description:
-    "Centro AYRE es un espacio dedicado a tu bienestar. Ofrecemos programas de nutrición, terapia física y salud integral enfocados en resultados duraderos y prevención.",
+    "Centro AYRE en Quito ofrece servicios especializados de estimulación temprana, psicología, fisioterapia, tareas dirigidas e hidroterapia para el bienestar integral de tu familia.",
   keywords: [
     "centro ayre",
-    "bienestar",
-    "salud integral",
-    "nutrición",
-    "terapia física",
-    "medicina preventiva",
-    "programas de salud"
+    "desarrollo infantil quito",
+    "psicología infantil quito",
+    "estimulación temprana quito",
+    "fisioterapia pediátrica quito",
+    "terapia física quito",
+    "tareas dirigidas quito",
+    "hidroterapia bebes quito",
+    "centro de rehabilitación quito",
+    "salud integral familiar",
+    "psicólogo en quito",
   ],
-  authors: [{ name: "Centro AYRE", url: "https://ayre.com" }],
+  authors: [{ name: "Centro AYRE", url: "https://centroayre.com" }],
   creator: "Centro AYRE",
   publisher: "Centro AYRE",
   alternates: {
@@ -47,25 +51,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "es_PE",
+    locale: "es_EC",
     url: "/",
     siteName: "Centro AYRE",
-    title: "Centro AYRE — Bienestar y Salud Integral",
+    title: "Centro AYRE | Desarrollo Infantil y Rehabilitación en Quito",
     description:
-      "Descubre nuestros programas de bienestar, nutrición y terapia física. Tu salud en manos de los mejores profesionales.",
+      "Acompañamiento profesional y empático para el desarrollo integral. Especialistas en psicología, fisioterapia y estimulación temprana.",
     images: [
       {
-        url: "/images/og-image.jpg", // TODO: Asegurarse de tener esta imagen en public/images/
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Centro AYRE - Instalaciones y personal de salud",
+        alt: "Centro AYRE - Instalaciones dedicadas al desarrollo y bienestar integral en Quito",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Centro AYRE — Bienestar y Salud Integral",
-    description: "Espacio dedicado a tu bienestar, nutrición y salud integral.",
+    title: "Centro AYRE | Desarrollo Infantil y Rehabilitación en Quito",
+    description: "Especialistas en psicología, estimulación temprana y fisioterapia en Quito.",
     images: ["/images/og-image.jpg"],
   },
   robots: {

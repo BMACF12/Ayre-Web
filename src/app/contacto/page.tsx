@@ -5,8 +5,13 @@ import { MapPin, Phone, Mail, Clock, Send, MessageCircle, ArrowRight } from "luc
 import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
-    title: "Contacto | Centro AYRE",
-    description: "Ponte en contacto con nuestro equipo de profesionales. Agenda tu primera consulta de evaluación y da el primer paso hacia tu bienestar.",
+    title: "Contacto y Reservas | Centro AYRE Quito",
+    description: "Agenda tu cita en Centro AYRE Quito. Consulta sobre nuestros servicios de psicología, fisioterapia y estimulación temprana. Estamos listos para ayudarte.",
+    openGraph: {
+        title: "Agenda tu Evaluación | Centro AYRE Quito",
+        description: "Contáctanos y descubre cómo nuestro equipo de especialistas puede acompañarte en el desarrollo integral de tu familia.",
+        url: "/contacto",
+    }
 };
 
 export default function ContactoPage() {

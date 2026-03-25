@@ -8,8 +8,13 @@ import Link from "next/link";
 import { ROUTES } from "@/lib/constants";
 
 export const metadata: Metadata = {
-    title: "Nosotros | Centro AYRE",
-    description: "Conoce nuestra historia, misión y los valores que nos mueven a mejorar la calidad de vida de las familias a través de un acompañamiento integral.",
+    title: "Nosotros | Especialistas en Psicología y Desarrollo en Quito",
+    description: "Conoce al equipo del Centro AYRE en Quito. Nuestra misión es brindar un acompañamiento respetuoso y científico en estimulación temprana y psicología para tu familia.",
+    openGraph: {
+        title: "Sobre Centro AYRE | Nuestro Equipo en Quito",
+        description: "Historia, enfoque pedagógico y el equipo de especialistas detrás del Centro AYRE dedicados al desarrollo infantil.",
+        url: "/nosotros",
+    }
 };
 
 export default function NosotrosPage() {
