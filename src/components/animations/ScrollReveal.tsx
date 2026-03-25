@@ -7,6 +7,7 @@ import {
     type HTMLMotionProps,
 } from "framer-motion";
 import { type ReactNode } from "react";
+import { ANIMATION_DURATION, ANIMATION_EASING, VIEWPORT_MARGIN } from "./animation-config";
 
 // ─── Props ────────────────────────────────────────────────────────
 interface ScrollRevealProps extends Omit<HTMLMotionProps<"div">, "variants"> {
@@ -58,22 +59,15 @@ const presets: Record<string, Variants> = {
 
 /**
  * ScrollReveal — Wrapper con accesibilidad integrada vía useReducedMotion.
- * Si el usuario tiene activado "Reducir movimiento", las animaciones se omiten.
- * Es el componente de animación más robusto y recomendado para producción.
- *
- * @example
- * <ScrollReveal preset="fadeUp" delay={0.2}>
- *   <ServiceCard />
- * </ScrollReveal>
  */
 export function ScrollReveal({
     children,
     preset = "fadeUp",
     delay = 0,
-    duration = 0.7,
+    duration = ANIMATION_DURATION.slow,
     once = true,
     amount = 0.1,
-    viewportMargin = "250px",
+    viewportMargin = VIEWPORT_MARGIN.default,
     className,
     ...props
 }: ScrollRevealProps) {
@@ -89,7 +83,7 @@ export function ScrollReveal({
             transition: {
                 duration: reducedMotion ? 0 : duration,
                 delay: reducedMotion ? 0 : delay,
-                ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+                ease: ANIMATION_EASING.smooth,
             },
         },
     };

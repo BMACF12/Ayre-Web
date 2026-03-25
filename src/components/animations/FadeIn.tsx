@@ -1,20 +1,13 @@
 "use client";
 
-import { motion, type Variants, type HTMLMotionProps, type Easing } from "framer-motion";
+import { motion, type HTMLMotionProps, type Easing, type Variants } from "framer-motion";
 import { type ReactNode } from "react";
+import { ANIMATION_DURATION, ANIMATION_EASING, VIEWPORT_MARGIN } from "./animation-config";
 
 // ─── Variantes de animación ───────────────────────────────────────
 const fadeInVariants: Variants = {
-    hidden: {
-        opacity: 0,
-    },
-    visible: {
-        opacity: 1,
-        transition: {
-            duration: 0.6,
-            ease: [0.25, 0.1, 0.25, 1.0] as [number, number, number, number], // cubic-bezier ease
-        },
-    },
+    hidden: { opacity: 0 },
+    visible: { opacity: 1 },
 };
 
 // ─── Props ────────────────────────────────────────────────────────
@@ -43,10 +36,10 @@ interface FadeInProps extends Omit<HTMLMotionProps<"div">, "variants"> {
 export function FadeIn({
     children,
     delay = 0,
-    duration = 0.6,
+    duration = ANIMATION_DURATION.base,
     once = true,
-    viewportMargin = "250px",
-    ease = [0.25, 0.1, 0.25, 1.0] as [number, number, number, number],
+    viewportMargin = VIEWPORT_MARGIN.default,
+    ease = ANIMATION_EASING.standard,
     className,
     ...props
 }: FadeInProps) {

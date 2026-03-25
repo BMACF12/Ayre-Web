@@ -2,6 +2,7 @@
 
 import { motion, type Variants, type HTMLMotionProps } from "framer-motion";
 import { type ReactNode } from "react";
+import { ANIMATION_DURATION, ANIMATION_EASING, VIEWPORT_MARGIN } from "./animation-config";
 
 // ─── Props ────────────────────────────────────────────────────────
 interface SlideInProps extends Omit<HTMLMotionProps<"div">, "variants"> {
@@ -33,24 +34,15 @@ function getInitialOffset(direction: SlideInProps["direction"], distance: number
 
 /**
  * SlideIn — Wrapper que desliza el contenido desde cualquier dirección.
- * Ideal para imágenes o columnas de texto en secciones de dos columnas.
- *
- * @example
- * <SlideIn direction="left" delay={0.2}>
- *   <img src="/hero.jpg" />
- * </SlideIn>
- * <SlideIn direction="right" delay={0.4}>
- *   <p>Descripción del servicio</p>
- * </SlideIn>
  */
 export function SlideIn({
     children,
     direction = "left",
     distance = 48,
     delay = 0,
-    duration = 0.8,
+    duration = ANIMATION_DURATION.slow,
     once = true,
-    viewportMargin = "-80px",
+    viewportMargin = VIEWPORT_MARGIN.default,
     className,
     ...props
 }: SlideInProps) {
@@ -69,7 +61,7 @@ export function SlideIn({
             transition: {
                 duration,
                 delay,
-                ease: [0.16, 1, 0.3, 1] as [number, number, number, number], // ease-out-expo
+                ease: ANIMATION_EASING.smooth,
             },
         },
     };

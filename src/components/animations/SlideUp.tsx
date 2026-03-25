@@ -2,6 +2,7 @@
 
 import { motion, type Variants, type HTMLMotionProps } from "framer-motion";
 import { type ReactNode } from "react";
+import { ANIMATION_DURATION, ANIMATION_EASING, VIEWPORT_MARGIN } from "./animation-config";
 
 // ─── Props ────────────────────────────────────────────────────────
 interface SlideUpProps extends Omit<HTMLMotionProps<"div">, "variants"> {
@@ -20,20 +21,14 @@ interface SlideUpProps extends Omit<HTMLMotionProps<"div">, "variants"> {
 
 /**
  * SlideUp — Wrapper que desliza el contenido de abajo hacia arriba con fade.
- * Ideal para secciones de texto, cards y encabezados.
- *
- * @example
- * <SlideUp delay={0.1} distance={40}>
- *   <h2>Nuestros Servicios</h2>
- * </SlideUp>
  */
 export function SlideUp({
     children,
     distance = 32,
     delay = 0,
-    duration = 0.7,
+    duration = ANIMATION_DURATION.slow,
     once = true,
-    viewportMargin = "-80px",
+    viewportMargin = VIEWPORT_MARGIN.default,
     className,
     ...props
 }: SlideUpProps) {
@@ -48,7 +43,7 @@ export function SlideUp({
             transition: {
                 duration,
                 delay,
-                ease: [0.16, 1, 0.3, 1] as [number, number, number, number], // ease-out-expo: arranque suave, final rápido
+                ease: ANIMATION_EASING.smooth,
             },
         },
     };

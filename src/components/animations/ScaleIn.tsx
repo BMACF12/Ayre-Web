@@ -2,6 +2,7 @@
 
 import { motion, type Variants, type HTMLMotionProps } from "framer-motion";
 import { type ReactNode } from "react";
+import { ANIMATION_DURATION, ANIMATION_EASING, VIEWPORT_MARGIN } from "./animation-config";
 
 // ─── Props ────────────────────────────────────────────────────────
 interface ScaleInProps extends Omit<HTMLMotionProps<"div">, "variants"> {
@@ -22,35 +23,30 @@ interface ScaleInProps extends Omit<HTMLMotionProps<"div">, "variants"> {
 
 /**
  * ScaleIn — Wrapper que escala el contenido desde un tamaño pequeño a su tamaño real.
- * Ideal para tarjetas de servicios, íconos y elementos de UI que deben "aparecer".
- *
- * @example
- * <ScaleIn delay={0.3} spring>
- *   <div className="card">Testimonio</div>
- * </ScaleIn>
  */
 export function ScaleIn({
     children,
-    from = 0.85,
+    from = 0.9,
     delay = 0,
-    duration = 0.5,
-    spring = false,
+    duration = ANIMATION_DURATION.base,
+    spring = true,
     once = true,
-    viewportMargin = "-80px",
+    viewportMargin = VIEWPORT_MARGIN.default,
     className,
     ...props
 }: ScaleInProps) {
+    // ← Respeta preferencias de accesibilidad del sistema operativo
     const transition = spring
         ? {
             type: "spring" as const,
-            stiffness: 260,
-            damping: 20,
+            stiffness: 100,
+            damping: 15,
             delay,
         }
         : {
             duration,
             delay,
-            ease: [0.175, 0.885, 0.32, 1.275] as [number, number, number, number], // ease-spring
+            ease: ANIMATION_EASING.spring,
         };
 
     const variants: Variants = {

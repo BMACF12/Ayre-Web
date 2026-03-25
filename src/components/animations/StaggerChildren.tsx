@@ -2,20 +2,7 @@
 
 import { motion, type Variants, type HTMLMotionProps } from "framer-motion";
 import { type ReactNode } from "react";
-
-// ─── Variantes del contenedor ─────────────────────────────────────
-const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            // staggerChildren: delay entre cada hijo
-            staggerChildren: 0.1,
-            // delayChildren: delay antes del primer hijo
-            delayChildren: 0,
-        },
-    },
-};
+import { ANIMATION_DURATION, ANIMATION_EASING, VIEWPORT_MARGIN } from "./animation-config";
 
 // ─── Variantes de cada hijo ────────────────────────────────────────
 const childVariantsSlideUp: Variants = {
@@ -24,8 +11,8 @@ const childVariantsSlideUp: Variants = {
         opacity: 1,
         y: 0,
         transition: {
-            duration: 0.6,
-            ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+            duration: ANIMATION_DURATION.base,
+            ease: ANIMATION_EASING.smooth,
         },
     },
 };
@@ -35,20 +22,20 @@ const childVariantsFade: Variants = {
     visible: {
         opacity: 1,
         transition: {
-            duration: 0.5,
-            ease: [0.25, 0.1, 0.25, 1.0] as [number, number, number, number],
+            duration: ANIMATION_DURATION.base,
+            ease: ANIMATION_EASING.standard,
         },
     },
 };
 
 const childVariantsScale: Variants = {
-    hidden: { opacity: 0, scale: 0.88 },
+    hidden: { opacity: 0, scale: 0.92 },
     visible: {
         opacity: 1,
         scale: 1,
         transition: {
-            duration: 0.5,
-            ease: [0.175, 0.885, 0.32, 1.275] as [number, number, number, number],
+            duration: ANIMATION_DURATION.base,
+            ease: ANIMATION_EASING.spring,
         },
     },
 };
@@ -87,7 +74,7 @@ export function StaggerChildren({
     delayChildren = 0,
     childAnimation = "slideUp",
     once = true,
-    viewportMargin = "-80px",
+    viewportMargin = VIEWPORT_MARGIN.default,
     className,
     as: Tag = "div",
     ...props
@@ -127,25 +114,21 @@ export function StaggerChildren({
     );
 }
 
-// ─── Item individual para usar dentro de StaggerChildren ─────────
+// ─── Item individual de animación para StaggerChildren ────────────
 interface StaggerItemProps {
     children: ReactNode;
     className?: string;
+    /** Sobrescribe la variante de animación si es necesario */
+    variants?: Variants;
 }
 
 /**
  * StaggerItem — Item hijo para usar dentro de StaggerChildren.
  * Útil cuando necesitas más control sobre el markup de cada hijo.
- *
- * @example
- * <StaggerChildren>
- *   <StaggerItem><Card /></StaggerItem>
- *   <StaggerItem><Card /></StaggerItem>
- * </StaggerChildren>
  */
-export function StaggerItem({ children, className }: StaggerItemProps) {
+export function StaggerItem({ children, className, variants }: StaggerItemProps) {
     return (
-        <motion.div variants={childVariantsSlideUp} className={className}>
+        <motion.div variants={variants || childVariantsSlideUp} className={className}>
             {children}
         </motion.div>
     );
