@@ -49,7 +49,8 @@ export function Navbar() {
                     {/* Izquierda: Logo circular */}
                     <Link
                         href={ROUTES.HOME}
-                        className="relative flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white rounded-full overflow-hidden flex-shrink-0 group shadow-sm border border-stone-100"
+                        aria-label="Ir a la página de inicio"
+                        className="relative flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white rounded-full overflow-hidden flex-shrink-0 group shadow-sm border border-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1A1A]"
                     >
                         <Image
                             src="/images/logo.png"
@@ -70,7 +71,7 @@ export function Navbar() {
                                     key={link.path}
                                     href={link.path}
                                     className={cn(
-                                        "text-sm font-medium transition-colors hover:text-white relative",
+                                        "text-sm font-medium transition-colors hover:text-white relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1A1A] rounded-md px-2 py-1",
                                         isActive ? "text-white" : "text-stone-400"
                                     )}
                                 >
@@ -91,7 +92,7 @@ export function Navbar() {
                     <div className="hidden md:block flex-shrink-0">
                         <Link
                             href={ROUTES.CONTACTO}
-                            className="inline-flex items-center justify-center px-6 py-2 bg-white text-stone-900 rounded-full text-sm font-bold hover:bg-ayre-50 hover:text-ayre-600 transition-all shadow-soft group"
+                            className="inline-flex items-center justify-center px-6 py-2 bg-white text-stone-900 rounded-full text-sm font-bold hover:bg-ayre-50 hover:text-ayre-600 transition-all shadow-soft group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1A1A]"
                         >
                             Contáctanos
                         </Link>
@@ -99,10 +100,13 @@ export function Navbar() {
 
                     {/* Toggle Móvil (Hamburguesa) */}
                     <button
-                        className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors flex-shrink-0 mr-1"
+                        type="button"
+                        aria-expanded={isMobileMenuOpen}
+                        aria-label={isMobileMenuOpen ? "Cerrar menú principal" : "Abrir menú principal"}
+                        className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors flex-shrink-0 mr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1A1A]"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                     >
-                        {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                        {isMobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
                     </button>
                 </nav>
             </motion.div>
@@ -126,7 +130,7 @@ export function Navbar() {
                                         href={link.path}
                                         onClick={() => setIsMobileMenuOpen(false)}
                                         className={cn(
-                                            "text-lg font-medium py-2 border-b border-white/5",
+                                            "text-lg font-medium py-2 border-b border-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 rounded-md px-2",
                                             isActive ? "text-ayre-400" : "text-stone-300"
                                         )}
                                     >
@@ -137,7 +141,7 @@ export function Navbar() {
                             <Link
                                 href={ROUTES.CONTACTO}
                                 onClick={() => setIsMobileMenuOpen(false)}
-                                className="mt-4 inline-flex items-center justify-center px-6 py-4 bg-white text-stone-900 rounded-full font-bold shadow-soft"
+                                className="mt-4 flex items-center justify-center px-6 py-4 bg-white text-stone-900 rounded-full font-bold shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1A1A]"
                             >
                                 Contáctanos
                             </Link>

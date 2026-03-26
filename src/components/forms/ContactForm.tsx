@@ -75,7 +75,7 @@ export function ContactForm() {
                             </p>
                             <button
                                 onClick={() => setIsSuccess(false)}
-                                className="mt-8 text-ayre-600 font-semibold hover:text-ayre-700 transition-colors"
+                                className="mt-8 text-ayre-600 font-semibold hover:text-ayre-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 rounded-md px-4 py-2"
                             >
                                 Enviar otro mensaje
                             </button>
@@ -267,7 +267,7 @@ export function ContactForm() {
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full flex items-center justify-center gap-2 py-4 rounded-xl font-heading font-bold text-white transition-all duration-300 shadow-soft disable:cursor-not-allowed group relative overflow-hidden"
+                                    className="w-full flex items-center justify-center gap-2 py-4 rounded-xl font-heading font-bold text-white transition-all duration-300 shadow-soft disable:cursor-not-allowed group relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-600 focus-visible:ring-offset-2"
                                     style={{
                                         background: "linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)",
                                     }}

@@ -48,12 +48,12 @@ export function Footer() {
                     <div className="space-y-4">
                         <h4 className="text-white font-heading font-medium tracking-wide">Navegación</h4>
                         <ul className="space-y-3 text-sm">
-                            <li><Link href={ROUTES.HOME} className="hover:text-white transition-colors">Inicio</Link></li>
-                            <li><Link href={ROUTES.NOSOTROS} className="hover:text-white transition-colors">Nosotros</Link></li>
-                            <li><Link href={ROUTES.SERVICIOS} className="hover:text-white transition-colors">Servicios</Link></li>
-                            <li><Link href={ROUTES.EQUIPO} className="hover:text-white transition-colors">Nuestro Equipo</Link></li>
-                            <li><Link href={ROUTES.GALERIA} className="hover:text-white transition-colors">Galería</Link></li>
-                            <li><Link href={ROUTES.CONTACTO} className="hover:text-white transition-colors">Contacto</Link></li>
+                            <li><Link href={ROUTES.HOME} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">Inicio</Link></li>
+                            <li><Link href={ROUTES.NOSOTROS} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">Nosotros</Link></li>
+                            <li><Link href={ROUTES.SERVICIOS} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">Servicios</Link></li>
+                            <li><Link href={ROUTES.EQUIPO} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">Nuestro Equipo</Link></li>
+                            <li><Link href={ROUTES.GALERIA} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">Galería</Link></li>
+                            <li><Link href={ROUTES.CONTACTO} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">Contacto</Link></li>
                         </ul>
                     </div>
 
@@ -62,30 +62,30 @@ export function Footer() {
                         <h4 className="text-white font-heading font-medium tracking-wide">Contáctanos</h4>
                         <ul className="space-y-3 text-sm">
                             <li className="flex items-start gap-3">
-                                <MapPin size={18} className="text-ayre-400 shrink-0 mt-0.5" />
-                                <a href={SITE_CONFIG.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                                <MapPin size={18} className="text-ayre-400 shrink-0 mt-0.5" aria-hidden="true" />
+                                <a href={SITE_CONFIG.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">
                                     {SITE_CONFIG.contact.address}
                                 </a>
                             </li>
                             <li className="flex items-center gap-3">
-                                <Phone size={18} className="text-ayre-400 shrink-0" />
+                                <Phone size={18} className="text-ayre-400 shrink-0" aria-hidden="true" />
                                 <div>
-                                    <a href={`https://wa.me/593${SITE_CONFIG.contact.phone.replace(/\s+/g, '').substring(1)}`} target="_blank" rel="noopener noreferrer" className="block hover:text-white transition-colors">
+                                    <a href={`https://wa.me/593${SITE_CONFIG.contact.phone.replace(/\s+/g, '').substring(1)}`} target="_blank" rel="noopener noreferrer" className="block hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">
                                         {SITE_CONFIG.contact.phone}
                                     </a>
-                                    <a href={`https://wa.me/593${SITE_CONFIG.contact.phone2.replace(/\s+/g, '').substring(1)}`} target="_blank" rel="noopener noreferrer" className="block hover:text-white transition-colors">
+                                    <a href={`https://wa.me/593${SITE_CONFIG.contact.phone2.replace(/\s+/g, '').substring(1)}`} target="_blank" rel="noopener noreferrer" className="block hover:text-white transition-colors mt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">
                                         {SITE_CONFIG.contact.phone2}
                                     </a>
                                 </div>
                             </li>
                             <li className="flex items-center gap-3">
-                                <Mail size={18} className="text-ayre-400 shrink-0" />
-                                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors">
+                                <Mail size={18} className="text-ayre-400 shrink-0" aria-hidden="true" />
+                                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 rounded-sm px-1 -ml-1">
                                     {SITE_CONFIG.contact.email}
                                 </a>
                             </li>
                             <li className="flex items-start gap-3 pt-2">
-                                <Clock size={18} className="text-ayre-400 shrink-0 mt-0.5" />
+                                <Clock size={18} className="text-ayre-400 shrink-0 mt-0.5" aria-hidden="true" />
                                 <div className="text-xs space-y-1">
                                     <p>{SITE_CONFIG.schedule.weekdays}</p>
                                     <p>{SITE_CONFIG.schedule.weekends}</p>
@@ -98,14 +98,14 @@ export function Footer() {
                     <div className="space-y-4">
                         <h4 className="text-white font-heading font-medium tracking-wide">Síguenos</h4>
                         <div className="flex items-center gap-4">
-                            <a href={SITE_CONFIG.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-ayre-500 hover:text-white transition-all duration-300">
-                                <Instagram size={20} />
+                            <a href={SITE_CONFIG.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Visitar nuestro perfil de Instagram" className="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-ayre-500 hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 group">
+                                <Instagram size={20} aria-hidden="true" className="group-hover:scale-110 transition-transform" />
                             </a>
-                            <a href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-ayre-500 hover:text-white transition-all duration-300">
-                                <Facebook size={20} />
+                            <a href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Visitar nuestra página de Facebook" className="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-ayre-500 hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 group">
+                                <Facebook size={20} aria-hidden="true" className="group-hover:scale-110 transition-transform" />
                             </a>
-                            <a href={SITE_CONFIG.socials.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-ayre-500 hover:text-white transition-all duration-300">
-                                <TikTokIcon className="w-5 h-5" />
+                            <a href={SITE_CONFIG.socials.tiktok} target="_blank" rel="noopener noreferrer" aria-label="Visitar nuestro perfil de TikTok" className="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-ayre-500 hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-900 group">
+                                <TikTokIcon className="w-5 h-5 group-hover:scale-110 transition-transform" aria-hidden="true" />
                             </a>
                         </div>
                     </div>

@@ -27,7 +27,7 @@ export default function NosotrosPage() {
                 <div className="container-ayre relative z-10 text-center max-w-4xl mx-auto">
                     <FadeIn>
                         <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-ayre-200 text-sm font-semibold mb-6">
-                            <Users2 size={18} />
+                            <Users2 size={18} aria-hidden="true" />
                             <span>Sobre Nosotros</span>
                         </div>
                         <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-8 leading-tight text-white">
@@ -74,11 +74,11 @@ export default function NosotrosPage() {
                             <div className="relative z-10 shrink-0">
                                 <Link
                                     href={ROUTES.EQUIPO}
-                                    className="inline-flex items-center gap-3 px-8 py-5 bg-white text-ayre-900 rounded-full font-bold shadow-xl hover:bg-ayre-50 hover:shadow-glow-light hover:-translate-y-1 transition-all duration-300 group text-lg"
+                                    className="inline-flex items-center gap-3 px-8 py-5 bg-white text-ayre-900 rounded-full font-bold shadow-xl hover:bg-ayre-50 hover:shadow-glow-light hover:-translate-y-1 transition-all duration-300 group text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ayre-900"
                                 >
                                     Conocer a los Especialistas
                                     <div className="w-8 h-8 rounded-full bg-ayre-100 flex items-center justify-center text-ayre-600 group-hover:bg-ayre-600 group-hover:text-white transition-colors">
-                                        <ArrowRight size={18} className="transform group-hover:translate-x-0.5 transition-transform" />
+                                        <ArrowRight size={18} className="transform group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                                     </div>
                                 </Link>
                             </div>

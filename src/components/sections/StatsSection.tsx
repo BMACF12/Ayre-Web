@@ -99,7 +99,7 @@ export function StatsSection() {
                             className="flex flex-col items-center text-center px-4"
                         >
                             <div className="w-14 h-14 rounded-full bg-ayre-800/50 flex items-center justify-center mb-6 text-gold-400 backdrop-blur-sm border border-ayre-700/50">
-                                <stat.icon size={28} />
+                                <stat.icon size={28} aria-hidden="true" />
                             </div>
 
                             <div className="flex items-baseline justify-center mb-2 font-heading font-bold text-5xl md:text-6xl tracking-tight text-white drop-shadow-lg">

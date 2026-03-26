@@ -15,7 +15,7 @@ const TIMELINE_EVENTS = [
         icon: Flag,
         colorClass: "text-ayre-600",
         bgClass: "bg-ayre-100 border-ayre-200",
-        imageUrl: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800&auto=format&fit=crop"
+        imageUrl: "/images/nosotros_img1.png"
     },
     {
         year: "2020",
@@ -24,7 +24,7 @@ const TIMELINE_EVENTS = [
         icon: TrendingUp,
         colorClass: "text-gold-600",
         bgClass: "bg-gold-100 border-gold-200",
-        imageUrl: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=800&auto=format&fit=crop"
+        imageUrl: "/images/nosotros_img2.png"
     },
     {
         year: "2022",
@@ -33,7 +33,7 @@ const TIMELINE_EVENTS = [
         icon: Star,
         colorClass: "text-ayre-600",
         bgClass: "bg-ayre-100 border-ayre-200",
-        imageUrl: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=800&auto=format&fit=crop"
+        imageUrl: "/images/nosotros_img3.png"
     },
     {
         year: "2024",
@@ -42,7 +42,7 @@ const TIMELINE_EVENTS = [
         icon: Heart,
         colorClass: "text-gold-600",
         bgClass: "bg-gold-100 border-gold-200",
-        imageUrl: "https://images.unsplash.com/photo-1587652990400-30b0fb0010ca?q=80&w=800&auto=format&fit=crop"
+        imageUrl: "/images/nosotros_img4.png"
     },
 ];
 
@@ -66,7 +66,7 @@ export function TimelineSection() {
             <div className="container-ayre relative z-10" ref={containerRef}>
                 <ScrollReveal className="text-center max-w-3xl mx-auto mb-20 lg:mb-32">
                     <div className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-white border border-stone-200 shadow-sm text-stone-600 text-sm font-semibold mb-4">
-                        <CalendarDays size={16} className="text-ayre-500" />
+                        <CalendarDays size={16} className="text-ayre-500" aria-hidden="true" />
                         <span>Nuestra Historia</span>
                     </div>
                     <h2 className="text-4xl md:text-5xl lg:text-5xl font-heading font-bold text-stone-900 mb-6">
@@ -143,7 +143,7 @@ export function TimelineSection() {
                                                 event.bgClass,
                                                 event.colorClass
                                             )}>
-                                                <event.icon className="w-6 h-6 md:w-8 md:h-8" />
+                                                <event.icon className="w-6 h-6 md:w-8 md:h-8" aria-hidden="true" />
                                             </div>
                                         </ScrollReveal>
                                     </div>

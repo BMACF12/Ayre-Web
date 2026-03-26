@@ -47,14 +47,14 @@ export function HeroSection() {
                         <div className="flex flex-col sm:flex-row gap-4">
                             <Link
                                 href={ROUTES.CONTACTO}
-                                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-ayre-500 text-white rounded-full font-semibold hover:bg-ayre-600 transition-all shadow-glow-green hover:shadow-none hover:-translate-y-0.5 duration-300"
+                                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-ayre-500 text-white rounded-full font-semibold hover:bg-ayre-600 transition-all shadow-glow-green hover:shadow-none hover:-translate-y-0.5 duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-600 focus-visible:ring-offset-2"
                             >
                                 Agendar Cita
-                                <ArrowRight size={18} />
+                                <ArrowRight size={18} aria-hidden="true" />
                             </Link>
                             <Link
                                 href={ROUTES.SERVICIOS}
-                                className="inline-flex items-center justify-center px-8 py-4 bg-white text-stone-800 rounded-full font-semibold border border-stone-200 hover:border-ayre-300 hover:bg-ayre-50 transition-colors duration-300"
+                                className="inline-flex items-center justify-center px-8 py-4 bg-white text-stone-800 rounded-full font-semibold border border-stone-200 hover:border-ayre-300 hover:bg-ayre-50 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
                             >
                                 Conocer Servicios
                             </Link>
@@ -87,25 +87,13 @@ export function HeroSection() {
                 {/* Imagen del Hero con decoraciones glassmorphism */}
                 <FadeIn delay={0.4} duration={0.8} className="relative hidden lg:block">
                     <div className="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-soft-xl border-[8px] border-white z-10 bg-stone-100 flex items-center justify-center">
-                        {/* 
-                          Por el momento, dejamos un placeholder visual súper elegante. 
-                          El usuario podrá cambiar esta imagen en el futuro poniendo su foto en public/images/hero-home.jpg y descomentando la etiqueta Image.
-                        */}
-                        <div className="absolute inset-0 bg-gradient-ayre-light opacity-60"></div>
-                        <div className="absolute inset-0 flex flex-col items-center justify-center text-ayre-800/30 p-8 text-center">
-                            <HeartPulse size={80} className="mb-4 opacity-50" />
-                            <p className="font-heading font-bold text-2xl">Imagen del Centro o Terapia</p>
-                            <p className="text-sm mt-2 opacity-80">(Reemplazar en el futuro con foto real)</p>
-                        </div>
-                        {/* 
                         <Image 
-                            src="/images/hero-home.jpg"
+                            src="/images/inicio_img1.png"
                             alt="Pacientes en terapia Centro Ayre"
                             fill
                             className="object-cover"
                             priority
-                        /> 
-                        */}
+                        />
                     </div>
 
                     {/* Tarjeta Glassmórfica Decorativa Pequeña */}

@@ -65,9 +65,9 @@ export default function ServiceDetailPage({ params }: Props) {
                 <div className="container-ayre relative z-10">
                     <Link
                         href={ROUTES.SERVICIOS}
-                        className="inline-flex items-center text-sm font-semibold text-ayre-200 hover:text-white transition-colors mb-8 group"
+                        className="inline-flex items-center text-sm font-semibold text-ayre-200 hover:text-white transition-colors mb-8 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md px-2 py-1 -ml-2"
                     >
-                        <ArrowLeft size={16} className="mr-2 transition-transform group-hover:-translate-x-1" />
+                        <ArrowLeft size={16} className="mr-2 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
                         Volver al Catálogo
                     </Link>
 
@@ -94,10 +94,10 @@ export default function ServiceDetailPage({ params }: Props) {
                                 <div className="flex flex-wrap gap-4">
                                     <Link
                                         href={ROUTES.CONTACTO}
-                                        className="inline-flex items-center justify-center px-8 py-4 bg-white text-ayre-900 rounded-full font-heading font-bold hover:bg-gold-500 hover:text-white transition-all duration-300 shadow-lg hover:shadow-gold-500/20 hover:-translate-y-1"
+                                        className="inline-flex items-center justify-center px-8 py-4 bg-white text-ayre-900 rounded-full font-heading font-bold hover:bg-gold-500 hover:text-white transition-all duration-300 shadow-lg hover:shadow-gold-500/20 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-100"
                                     >
                                         Agendar Consulta
-                                        <Calendar size={18} className="ml-2" />
+                                        <Calendar size={18} className="ml-2" aria-hidden="true" />
                                     </Link>
                                 </div>
                             </FadeIn>
@@ -127,7 +127,7 @@ export default function ServiceDetailPage({ params }: Props) {
                             {/* Descripción Larga */}
                             <ScrollReveal>
                                 <h2 className="text-3xl font-heading font-bold text-stone-900 mb-6 flex items-center gap-3">
-                                    <Sparkles className="text-gold-500" size={28} />
+                                    <Sparkles className="text-gold-500" size={28} aria-hidden="true" />
                                     ¿De qué trata este servicio?
                                 </h2>
                                 <p className="text-lg text-stone-600 leading-relaxed">
@@ -165,7 +165,7 @@ export default function ServiceDetailPage({ params }: Props) {
                                     <ul className="space-y-4">
                                         {service.benefits.map((benefit, index) => (
                                             <li key={index} className="flex gap-3 text-stone-600">
-                                                <CheckCircle2 className="text-ayre-500 shrink-0 mt-0.5" size={20} />
+                                                <CheckCircle2 className="text-ayre-500 shrink-0 mt-0.5" size={20} aria-hidden="true" />
                                                 <span className="leading-snug">{benefit}</span>
                                             </li>
                                         ))}
@@ -192,7 +192,7 @@ export default function ServiceDetailPage({ params }: Props) {
                                     <div className="mt-8 pt-6 border-t border-stone-100 flex justify-center">
                                         <Link
                                             href={ROUTES.CONTACTO}
-                                            className="w-full inline-flex justify-center items-center px-6 py-3 bg-ayre-600 text-white rounded-xl font-semibold hover:bg-ayre-700 hover:shadow-glow transition-all"
+                                            className="w-full inline-flex justify-center items-center px-6 py-3 bg-ayre-600 text-white rounded-xl font-semibold hover:bg-ayre-700 hover:shadow-glow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 focus-visible:ring-offset-2"
                                         >
                                             Consultar Disponibilidad
                                         </Link>

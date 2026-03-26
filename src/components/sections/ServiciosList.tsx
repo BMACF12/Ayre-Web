@@ -55,8 +55,9 @@ export function ServiciosList({ initialServices }: ServiciosListProps) {
                         <button
                             key={category}
                             onClick={() => setActiveCategory(category)}
+                            aria-pressed={activeCategory === category}
                             className={cn(
-                                "px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300",
+                                "px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500",
                                 activeCategory === category
                                     ? "bg-ayre-500 text-white shadow-md shadow-ayre-500/20"
                                     : "bg-white text-stone-600 border border-stone-200 hover:border-ayre-300 hover:text-ayre-600 shadow-sm"
@@ -128,10 +129,11 @@ export function ServiciosList({ initialServices }: ServiciosListProps) {
                                         {/* TODO: Modificar la ruta cuando existan las paginas individuales, por ahora dirige a /contacto  como dice el requerimiento  o /servicios/[slug] */}
                                         <Link
                                             href={`${ROUTES.SERVICIOS}/${service.slug}`}
-                                            className="inline-flex w-full items-center justify-center px-6 py-3 border border-stone-200 text-stone-700 bg-white rounded-full font-semibold hover:bg-ayre-50 hover:text-ayre-600 hover:border-ayre-200 transition-all duration-300 group/link shadow-sm"
+                                            aria-label={`Ver detalles del servicio: ${service.title}`}
+                                            className="inline-flex w-full items-center justify-center px-6 py-3 border border-stone-200 text-stone-700 bg-white rounded-full font-semibold hover:bg-ayre-50 hover:text-ayre-600 hover:border-ayre-200 transition-all duration-300 group/link shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500"
                                         >
                                             Ver Detalles
-                                            <ArrowRight size={18} className="ml-2 transition-transform group-hover/link:translate-x-1 opacity-70" />
+                                            <ArrowRight size={18} className="ml-2 transition-transform group-hover/link:translate-x-1 opacity-70" aria-hidden="true" />
                                         </Link>
                                     </div>
                                 </motion.div>

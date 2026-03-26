@@ -69,10 +69,11 @@ export function FeaturedServices() {
                                     <div className="mt-auto">
                                         <Link
                                             href={ROUTES.SERVICIOS}
-                                            className="inline-flex items-center text-sm font-bold text-stone-500 hover:text-ayre-600 transition-colors group/link"
+                                            aria-label={`Conocer más sobre ${service.title}`}
+                                            className="inline-flex items-center text-sm font-bold text-stone-500 hover:text-ayre-600 transition-colors group/link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 focus-visible:ring-offset-2 rounded-sm px-1 -ml-1"
                                         >
                                             Conocer más
-                                            <ArrowRight size={16} className="ml-1 transition-transform group-hover/link:translate-x-1" />
+                                            <ArrowRight size={16} className="ml-1 transition-transform group-hover/link:translate-x-1" aria-hidden="true" />
                                         </Link>
                                     </div>
                                 </div>
@@ -99,7 +100,7 @@ export function FeaturedServices() {
                                 </p>
                                 <Link
                                     href={ROUTES.CONTACTO}
-                                    className="inline-flex items-center justify-center w-full px-6 py-3 bg-white border border-stone-200 text-stone-700 rounded-full font-semibold hover:border-ayre-300 hover:text-ayre-600 hover:bg-ayre-50 transition-all duration-300 mt-auto shadow-sm"
+                                    className="inline-flex items-center justify-center w-full px-6 py-3 bg-white border border-stone-200 text-stone-700 rounded-full font-semibold hover:border-ayre-300 hover:text-ayre-600 hover:bg-ayre-50 transition-all duration-300 mt-auto shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 focus-visible:ring-offset-2"
                                 >
                                     Escríbenos hoy
                                 </Link>

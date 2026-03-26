@@ -80,8 +80,9 @@ export function GaleriaClient() {
                         <div className="flex flex-wrap gap-2 md:justify-end">
                             <button
                                 onClick={() => setSelectedCategory("Todas")}
+                                aria-pressed={selectedCategory === "Todas"}
                                 className={cn(
-                                    "px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border",
+                                    "px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500",
                                     selectedCategory === "Todas"
                                         ? "bg-ayre-600 text-white border-ayre-600 shadow-md"
                                         : "bg-white text-stone-600 border-stone-200 hover:border-ayre-300 hover:text-ayre-600"
@@ -93,8 +94,9 @@ export function GaleriaClient() {
                                 <button
                                     key={cat}
                                     onClick={() => setSelectedCategory(cat)}
+                                    aria-pressed={selectedCategory === cat}
                                     className={cn(
-                                        "px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border",
+                                        "px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500",
                                         selectedCategory === cat
                                             ? "bg-ayre-600 text-white border-ayre-600 shadow-md"
                                             : "bg-white text-stone-600 border-stone-200 hover:border-ayre-300 hover:text-ayre-600"
@@ -116,14 +118,15 @@ export function GaleriaClient() {
                 >
                     <AnimatePresence>
                         {filteredItems.map((item, index) => (
-                            <motion.div
+                            <motion.button
                                 layout
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.9 }}
                                 transition={{ duration: 0.4 }}
                                 key={item.id}
-                                className="break-inside-avoid relative group rounded-2xl overflow-hidden cursor-pointer shadow-soft bg-stone-200"
+                                aria-label={`Ver imagen en pantalla completa: ${item.title}`}
+                                className="w-full text-left break-inside-avoid relative group rounded-2xl overflow-hidden cursor-pointer shadow-soft bg-stone-200 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ayre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50"
                                 onClick={() => openLightbox(index)}
                             >
                                 {/* Contenedor de Altura Relativa para Masonry (aspect-auto) */}
@@ -140,7 +143,7 @@ export function GaleriaClient() {
                                 {/* Overlay Hover con Ícono */}
                                 <div className="absolute inset-0 bg-ayre-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center backdrop-blur-[2px]">
                                     <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white backdrop-blur-md border border-white/30 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-                                        <ZoomIn size={24} />
+                                        <ZoomIn size={24} aria-hidden="true" />
                                     </div>
                                 </div>
 
@@ -150,7 +153,7 @@ export function GaleriaClient() {
                                         {item.category}
                                     </span>
                                 </div>
-                            </motion.div>
+                            </motion.button>
                         ))}
                     </AnimatePresence>
                 </motion.div>
@@ -177,26 +180,29 @@ export function GaleriaClient() {
                         {/* Botón Cerrar */}
                         <button
                             onClick={closeLightbox}
-                            className="absolute top-6 right-6 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-50"
+                            aria-label="Cerrar vista de imagen"
+                            className="absolute top-6 right-6 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
-                            <X size={24} />
+                            <X size={24} aria-hidden="true" />
                         </button>
 
                         {/* Controles Nav */}
                         <div className="absolute inset-y-0 left-4 flex items-center z-40 pointer-events-none">
                             <button
                                 onClick={handlePrev}
-                                className="w-12 h-12 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-ayre-600 transition-colors pointer-events-auto border border-white/10"
+                                aria-label="Ver imagen anterior"
+                                className="w-12 h-12 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-ayre-600 transition-colors pointer-events-auto border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
-                                <ChevronLeft size={28} />
+                                <ChevronLeft size={28} aria-hidden="true" />
                             </button>
                         </div>
                         <div className="absolute inset-y-0 right-4 flex items-center z-40 pointer-events-none">
                             <button
                                 onClick={handleNext}
-                                className="w-12 h-12 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-ayre-600 transition-colors pointer-events-auto border border-white/10"
+                                aria-label="Ver imagen siguiente"
+                                className="w-12 h-12 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-ayre-600 transition-colors pointer-events-auto border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
-                                <ChevronRight size={28} />
+                                <ChevronRight size={28} aria-hidden="true" />
                             </button>
                         </div>
 

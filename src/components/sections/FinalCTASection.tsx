@@ -34,22 +34,22 @@ export function FinalCTASection() {
                                     <div className="flex flex-col sm:flex-row gap-5 items-center">
                                         <Link
                                             href={ROUTES.CONTACTO}
-                                            className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-white text-ayre-900 rounded-full font-heading font-bold text-base hover:bg-ayre-50 hover:-translate-y-1 transition-all duration-300 shadow-xl group"
+                                            className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-white text-ayre-900 rounded-full font-heading font-bold text-base hover:bg-ayre-50 hover:-translate-y-1 transition-all duration-300 shadow-xl group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ayre-900"
                                         >
                                             Agendar Consulta
                                             <div className="w-8 h-8 rounded-full bg-ayre-100 flex items-center justify-center text-ayre-600 group-hover:bg-ayre-600 group-hover:text-white transition-colors">
-                                                <Calendar size={18} />
+                                                <Calendar size={18} aria-hidden="true" />
                                             </div>
                                         </Link>
                                         <a
-                                            href="https://wa.me/your-number"
+                                            href="https://wa.me/593999999999"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-full border border-white/30 text-white font-heading font-bold text-base hover:bg-white/10 transition-all duration-300 group"
+                                            className="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-full border border-white/30 text-white font-heading font-bold text-base hover:bg-white/10 transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ayre-900"
                                         >
                                             WhatsApp
                                             <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
-                                                <MessageCircle size={18} className="text-ayre-300" />
+                                                <MessageCircle size={18} className="text-ayre-300" aria-hidden="true" />
                                             </div>
                                         </a>
                                     </div>

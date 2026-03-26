@@ -31,7 +31,7 @@ export const SERVICES: Servicio[] = [
         ],
         colorClass: "text-ayre-600",
         bgClass: "bg-ayre-50 border-ayre-100",
-        image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=800&auto=format&fit=crop",
+        image: "/images/servicios_img1.png",
         isFeatured: true,
         recommendedFor: ["Niños", "Adolescentes", "Adultos", "Padres"]
     },
@@ -65,7 +65,7 @@ export const SERVICES: Servicio[] = [
         ],
         colorClass: "text-ayre-600",
         bgClass: "bg-ayre-50 border-ayre-100",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&auto=format&fit=crop",
+        image: "/images/servicios_img2.png",
         isFeatured: true,
         recommendedFor: ["Atletas", "Adultos mayores", "Pacientes en recuperación", "Niños"]
     },
@@ -99,7 +99,7 @@ export const SERVICES: Servicio[] = [
         ],
         colorClass: "text-ayre-600",
         bgClass: "bg-ayre-50 border-ayre-100",
-        image: "https://images.unsplash.com/photo-1519689680058-324335c75eba?q=80&w=800&auto=format&fit=crop",
+        image: "/images/servicios_img3.png",
         isFeatured: true,
         recommendedFor: ["Bebés de 0 a 3 años", "Niños preescolares", "Padres primerizos"]
     },
@@ -133,7 +133,7 @@ export const SERVICES: Servicio[] = [
         ],
         colorClass: "text-ayre-600",
         bgClass: "bg-ayre-50 border-ayre-100",
-        image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop",
+        image: "/images/servicios_img4.png",
         isFeatured: true,
         recommendedFor: ["Estudiantes de primaria", "Estudiantes de secundaria", "Niños con TDAH"]
     },
@@ -167,7 +167,7 @@ export const SERVICES: Servicio[] = [
         ],
         colorClass: "text-gold-600",
         bgClass: "bg-gold-50 border-gold-100",
-        image: "https://images.unsplash.com/photo-1600881333168-2ef49b341f30?q=80&w=800&auto=format&fit=crop",
+        image: "/images/servicios_img5.png",
         isFeatured: true,
         badge: "Promo Especial Inauguración ✨",
         recommendedFor: ["Bebés", "Niños", "Pacientes con dolor crónico", "Rehabilitación"]

@@ -24,7 +24,7 @@ export default function ContactoPage() {
                 <div className="container-ayre relative z-10 text-center max-w-4xl mx-auto">
                     <FadeIn>
                         <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-ayre-200 text-sm font-semibold mb-6">
-                            <Send size={18} />
+                            <Send size={18} aria-hidden="true" />
                             <span>Contacto</span>
                         </div>
                         <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-8 leading-tight text-white">
@@ -63,14 +63,14 @@ export default function ContactoPage() {
                                     <StaggerItem>
                                         <div className="flex gap-4 group">
                                             <div className="w-12 h-12 rounded-2xl bg-white border border-stone-200 shadow-sm flex items-center justify-center text-ayre-500 group-hover:bg-ayre-50 group-hover:border-ayre-200 transition-colors flex-shrink-0">
-                                                <MapPin size={24} />
+                                                <MapPin size={24} aria-hidden="true" />
                                             </div>
                                             <div>
                                                 <h4 className="text-lg font-heading font-bold text-stone-900 mb-1">Visítanos</h4>
                                                 <p className="text-stone-600 leading-relaxed">
                                                     {SITE_CONFIG.contact.address}
                                                 </p>
-                                                <a href={SITE_CONFIG.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-ayre-600 hover:text-ayre-700 mt-2 hover:underline">
+                                                <a href={SITE_CONFIG.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-ayre-600 hover:text-ayre-700 mt-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 rounded-sm">
                                                     Ver en Google Maps
                                                 </a>
                                             </div>
@@ -81,15 +81,15 @@ export default function ContactoPage() {
                                     <StaggerItem>
                                         <div className="flex gap-4 group">
                                             <div className="w-12 h-12 rounded-2xl bg-white border border-stone-200 shadow-sm flex items-center justify-center text-ayre-500 group-hover:bg-ayre-50 group-hover:border-ayre-200 transition-colors flex-shrink-0">
-                                                <Phone size={24} />
+                                                <Phone size={24} aria-hidden="true" />
                                             </div>
                                             <div>
                                                 <h4 className="text-lg font-heading font-bold text-stone-900 mb-1">Llámanos</h4>
                                                 <div className="space-y-1">
-                                                    <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`} className="block text-stone-600 leading-relaxed hover:text-ayre-600 transition-colors">
+                                                    <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`} className="block text-stone-600 leading-relaxed hover:text-ayre-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 rounded-sm w-max">
                                                         {SITE_CONFIG.contact.phone}
                                                     </a>
-                                                    <a href={`tel:${SITE_CONFIG.contact.phone2.replace(/\s+/g, '')}`} className="block text-stone-600 leading-relaxed hover:text-ayre-600 transition-colors">
+                                                    <a href={`tel:${SITE_CONFIG.contact.phone2.replace(/\s+/g, '')}`} className="block text-stone-600 leading-relaxed hover:text-ayre-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 rounded-sm w-max">
                                                         {SITE_CONFIG.contact.phone2}
                                                     </a>
                                                 </div>
@@ -101,11 +101,11 @@ export default function ContactoPage() {
                                     <StaggerItem>
                                         <div className="flex gap-4 group">
                                             <div className="w-12 h-12 rounded-2xl bg-white border border-stone-200 shadow-sm flex items-center justify-center text-ayre-500 group-hover:bg-ayre-50 group-hover:border-ayre-200 transition-colors flex-shrink-0">
-                                                <Mail size={24} />
+                                                <Mail size={24} aria-hidden="true" />
                                             </div>
                                             <div>
                                                 <h4 className="text-lg font-heading font-bold text-stone-900 mb-1">Escríbenos</h4>
-                                                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="block text-stone-600 leading-relaxed hover:text-ayre-600 transition-colors">
+                                                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="block text-stone-600 leading-relaxed hover:text-ayre-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 rounded-sm w-max">
                                                     {SITE_CONFIG.contact.email}
                                                 </a>
                                             </div>
@@ -116,7 +116,7 @@ export default function ContactoPage() {
                                     <StaggerItem>
                                         <div className="flex gap-4 group">
                                             <div className="w-12 h-12 rounded-2xl bg-white border border-stone-200 shadow-sm flex items-center justify-center text-ayre-500 group-hover:bg-ayre-50 group-hover:border-ayre-200 transition-colors flex-shrink-0">
-                                                <Clock size={24} />
+                                                <Clock size={24} aria-hidden="true" />
                                             </div>
                                             <div>
                                                 <h4 className="text-lg font-heading font-bold text-stone-900 mb-1">Horarios de Atención</h4>
@@ -175,7 +175,7 @@ export default function ContactoPage() {
                             {/* Tarjeta Flotante con la Dirección */}
                             <div className="absolute bottom-6 left-6 right-6 md:right-auto md:bottom-10 md:left-10 bg-white/95 backdrop-blur-md p-6 rounded-3xl shadow-lg border border-white/20 md:max-w-sm flex flex-col sm:flex-row items-start gap-4 transition-transform duration-500 hover:-translate-y-2">
                                 <div className="w-12 h-12 bg-ayre-100 text-ayre-600 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner">
-                                    <MapPin size={24} />
+                                    <MapPin size={24} aria-hidden="true" />
                                 </div>
                                 <div className="flex-1 w-full">
                                     <h4 className="font-heading font-bold text-stone-900 text-lg mb-1">
@@ -188,9 +188,9 @@ export default function ContactoPage() {
                                         href="https://maps.app.goo.gl/WjGySUfYh59JvRjD8"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 bg-ayre-500 text-white rounded-full text-sm font-semibold hover:bg-ayre-600 shadow-soft hover:shadow-glow-green hover:-translate-y-0.5 transition-all duration-300"
+                                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 bg-ayre-500 text-white rounded-full text-sm font-semibold hover:bg-ayre-600 shadow-soft hover:shadow-glow-green hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-600 focus-visible:ring-offset-2"
                                     >
-                                        Abrir en Maps <ArrowRight size={16} />
+                                        Abrir en Maps <ArrowRight size={16} aria-hidden="true" />
                                     </a>
                                 </div>
                             </div>

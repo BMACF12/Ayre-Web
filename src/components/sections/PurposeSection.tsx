@@ -14,7 +14,7 @@ export function PurposeSection() {
                 <ScrollReveal>
                     <div className="text-center max-w-2xl mx-auto mb-16 lg:mb-20">
                         <div className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-stone-100 text-stone-600 text-sm font-semibold mb-4">
-                            <Heart size={16} className="text-ayre-500" />
+                            <Heart size={16} className="text-ayre-500" aria-hidden="true" />
                             <span>Nuestra Esencia</span>
                         </div>
                         <h2 className="text-display-sm md:text-display-md font-heading font-bold text-stone-900 mb-4">
@@ -35,7 +35,7 @@ export function PurposeSection() {
 
                             <div className="relative z-10">
                                 <div className="w-14 h-14 bg-white rounded-2xl shadow-sm border border-stone-100 flex items-center justify-center mb-6 text-ayre-600 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
-                                    <Target size={28} />
+                                    <Target size={28} aria-hidden="true" />
                                 </div>
                                 <h3 className="text-2xl font-heading font-bold text-stone-900 mb-4">
                                     Nuestro Propósito
@@ -50,7 +50,7 @@ export function PurposeSection() {
                                         "Fomento del bienestar físico y mental"
                                     ].map((item, idx) => (
                                         <li key={idx} className="flex items-start gap-3 text-stone-700 font-medium">
-                                            <CheckCircle2 size={20} className="text-ayre-500 shrink-0 mt-0.5" />
+                                            <CheckCircle2 size={20} className="text-ayre-500 shrink-0 mt-0.5" aria-hidden="true" />
                                             <span>{item}</span>
                                         </li>
                                     ))}
@@ -60,7 +60,7 @@ export function PurposeSection() {
                     </FadeIn>
 
                     {/* Tarjeta: Nuestra Misión & Frase Corta */}
-                    <div className="space-y-10 focus:outline-none h-full flex flex-col justify-between">
+                    <div className="space-y-10 h-full flex flex-col justify-between">
                         <FadeIn delay={0.2}>
                             <div className="space-y-6">
                                 <h3 className="text-2xl font-heading font-bold text-stone-900">
@@ -85,7 +85,7 @@ export function PurposeSection() {
                                         "Pedir ayuda no es rendirse, es negarse a rendirse"
                                     </blockquote>
                                     <p className="text-ayre-300 text-sm font-semibold flex items-center gap-2">
-                                        <Heart size={14} className="fill-ayre-400 text-ayre-400" /> Transformamos vidas
+                                        <Heart size={14} className="fill-ayre-400 text-ayre-400" aria-hidden="true" /> Transformamos vidas
                                     </p>
                                 </div>
                             </div>

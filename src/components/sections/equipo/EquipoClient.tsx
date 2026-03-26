@@ -69,9 +69,11 @@ function TeamFlipCard({ member, index }: { member: MiembroEquipo, index: number 
 
                             <button
                                 onClick={handleFlip}
-                                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-stone-50 text-stone-700 font-semibold hover:bg-ayre-50 hover:text-ayre-700 transition-colors border border-stone-100"
+                                aria-expanded={isFlipped}
+                                aria-label={`Ver perfil completo de ${member.name}`}
+                                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-stone-50 text-stone-700 font-semibold hover:bg-ayre-50 hover:text-ayre-700 transition-colors border border-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500"
                             >
-                                <RotateCw size={16} className="text-ayre-500" />
+                                <RotateCw size={16} className="text-ayre-500" aria-hidden="true" />
                                 Ver Perfil Completo
                             </button>
                         </div>
@@ -97,10 +99,10 @@ function TeamFlipCard({ member, index }: { member: MiembroEquipo, index: number 
                                 </div>
                                 <button
                                     onClick={handleFlip}
-                                    className="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors flex-shrink-0"
-                                    aria-label="Volver atrás"
+                                    className="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                    aria-label={`Volver atrás, cerrar perfil de ${member.name}`}
                                 >
-                                    <ChevronLeft size={20} />
+                                    <ChevronLeft size={20} aria-hidden="true" />
                                 </button>
                             </div>
 
@@ -148,18 +150,18 @@ function TeamFlipCard({ member, index }: { member: MiembroEquipo, index: number 
                                 {member.socials && (
                                     <div className="flex gap-2">
                                         {member.socials.linkedin && (
-                                            <a href={member.socials.linkedin} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-ayre-500 transition-colors">
-                                                <Linkedin size={14} />
+                                            <a href={member.socials.linkedin} target="_blank" rel="noreferrer" aria-label={`Perfil de LinkedIn de ${member.name}`} className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-ayre-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                                                <Linkedin size={14} aria-hidden="true" />
                                             </a>
                                         )}
                                         {member.socials.instagram && (
-                                            <a href={member.socials.instagram} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-pink-600 transition-colors">
-                                                <Instagram size={14} />
+                                            <a href={member.socials.instagram} target="_blank" rel="noreferrer" aria-label={`Perfil de Instagram de ${member.name}`} className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-pink-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                                                <Instagram size={14} aria-hidden="true" />
                                             </a>
                                         )}
                                         {member.socials.email && (
-                                            <a href={`mailto:${member.socials.email}`} className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-ayre-500 transition-colors">
-                                                <Mail size={14} />
+                                            <a href={`mailto:${member.socials.email}`} aria-label={`Enviar correo electrónico a ${member.name}`} className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-ayre-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                                                <Mail size={14} aria-hidden="true" />
                                             </a>
                                         )}
                                     </div>

@@ -13,7 +13,7 @@ const TESTIMONIALS = [
         service: "Estimulación Temprana",
         content: "El progreso de mi bebé en estimulación temprana es increíble. Lo que más valoro es la paciencia y el amor con el que las terapeutas reciben a mi hijo cada día. Se siente como en casa.",
         rating: 5,
-        image: "https://randomuser.me/api/portraits/women/44.jpg",
+        image: "/images/testimonios_img1.png",
         color: "from-ayre-500 to-ayre-700",
         accent: "bg-ayre-50 text-ayre-600 border-ayre-100",
     },
@@ -24,7 +24,7 @@ const TESTIMONIALS = [
         service: "Fisioterapia",
         content: "Recuperar la movilidad de mi hombro después de la cirugía parecía imposible. Gracias al equipo de Ayre, no solo volví a mi rutina, sino que aprendí a cuidar mi cuerpo de forma integral.",
         rating: 5,
-        image: "https://randomuser.me/api/portraits/men/32.jpg",
+        image: "/images/testimonios_img2.png",
         color: "from-gold-500 to-gold-700",
         accent: "bg-gold-50 text-gold-700 border-gold-100",
     },
@@ -35,7 +35,7 @@ const TESTIMONIALS = [
         service: "Tareas Dirigidas",
         content: "Mis hijos solían frustrarse con las tareas escolares. Ahora van motivados porque en Ayre les enseñan con técnicas que realmente entienden. Es un alivio enorme para nosotros como padres.",
         rating: 5,
-        image: "https://randomuser.me/api/portraits/women/68.jpg",
+        image: "/images/testimonios_img3.png",
         color: "from-ayre-400 to-ayre-600",
         accent: "bg-ayre-50 text-ayre-600 border-ayre-100",
     },
@@ -46,7 +46,7 @@ const TESTIMONIALS = [
         service: "Psicología",
         content: "Encontrar un acompañamiento tan humano y profesional fue clave para mi bienestar. No solo tratan el problema, sino que te brindan herramientas reales para la vida diaria.",
         rating: 5,
-        image: "https://randomuser.me/api/portraits/women/33.jpg",
+        image: "/images/testimonios_img4.png",
         color: "from-gold-400 to-gold-600",
         accent: "bg-gold-50 text-gold-700 border-gold-100",
     },
@@ -87,20 +87,20 @@ export function TestimonialsSection() {
                         <div className="flex items-center gap-3 shrink-0">
                             <button
                                 onClick={prev}
-                                className="w-12 h-12 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-500 hover:bg-ayre-500 hover:text-white hover:border-ayre-500 transition-all duration-300 shadow-sm"
-                                aria-label="Anterior"
+                                className="w-12 h-12 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-500 hover:bg-ayre-500 hover:text-white hover:border-ayre-500 transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500"
+                                aria-label="Testimonio Anterior"
                             >
-                                <ArrowLeft size={20} />
+                                <ArrowLeft size={20} aria-hidden="true" />
                             </button>
-                            <span className="text-stone-400 font-mono text-sm tabular-nums">
+                            <span className="text-stone-400 font-mono text-sm tabular-nums" aria-live="polite">
                                 {String(currentIndex + 1).padStart(2, "0")} / {String(TESTIMONIALS.length).padStart(2, "0")}
                             </span>
                             <button
                                 onClick={next}
-                                className="w-12 h-12 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-500 hover:bg-ayre-500 hover:text-white hover:border-ayre-500 transition-all duration-300 shadow-sm"
-                                aria-label="Siguiente"
+                                className="w-12 h-12 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-500 hover:bg-ayre-500 hover:text-white hover:border-ayre-500 transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500"
+                                aria-label="Siguiente Testimonio"
                             >
-                                <ArrowRight size={20} />
+                                <ArrowRight size={20} aria-hidden="true" />
                             </button>
                         </div>
                     </div>
@@ -165,14 +165,16 @@ export function TestimonialsSection() {
                             <button
                                 key={t.id}
                                 onClick={() => setCurrentIndex(i)}
-                                className={`relative flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 border ${i === currentIndex
+                                aria-label={`Ver testimonio de ${t.name}`}
+                                aria-current={i === currentIndex ? "true" : "false"}
+                                className={`relative flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ayre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 ${i === currentIndex
                                     ? "bg-ayre-600 text-white border-ayre-600 shadow-md scale-105"
                                     : "bg-white text-stone-500 border-stone-200 hover:border-ayre-200 hover:text-ayre-600"
                                     }`}
                             >
                                 <img
                                     src={t.image}
-                                    alt={t.name}
+                                    alt={`Retrato de ${t.name}`}
                                     className="w-6 h-6 rounded-full object-cover"
                                 />
                                 <span className="hidden sm:inline text-xs font-semibold">{t.name.split(" ")[0]}</span>
