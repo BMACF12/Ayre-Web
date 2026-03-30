@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, Quote, ArrowLeft, ArrowRight, Heart } from "lucide-react";
 import { ScrollReveal } from "@/components/animations";
@@ -122,9 +123,11 @@ export function TestimonialsSection() {
                                 {/* Foto */}
                                 <div className="relative mb-6">
                                     <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-white/30 shadow-xl">
-                                        <img
+                                        <Image
                                             src={current.image}
                                             alt={current.name}
+                                            width={112}
+                                            height={112}
                                             className="w-full h-full object-cover"
                                         />
                                     </div>
@@ -172,10 +175,12 @@ export function TestimonialsSection() {
                                     : "bg-white text-stone-500 border-stone-200 hover:border-ayre-200 hover:text-ayre-600"
                                     }`}
                             >
-                                <img
+                                <Image
                                     src={t.image}
                                     alt={`Retrato de ${t.name}`}
-                                    className="w-6 h-6 rounded-full object-cover"
+                                    width={24}
+                                    height={24}
+                                    className="rounded-full object-cover"
                                 />
                                 <span className="hidden sm:inline text-xs font-semibold">{t.name.split(" ")[0]}</span>
                             </button>

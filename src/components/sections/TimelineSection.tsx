@@ -159,6 +159,7 @@ export function TimelineSection() {
                                                     src={event.imageUrl}
                                                     alt={event.title}
                                                     fill
+                                                    sizes="(max-width: 1024px) 320px, 400px"
                                                     className="object-cover transition-transform duration-1000 scale-110 group-hover:scale-100"
                                                 />
                                                 <div className="absolute inset-0 bg-ayre-900/10 group-hover:bg-transparent transition-colors duration-500" />

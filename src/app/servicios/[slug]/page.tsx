@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, CheckCircle2, Calendar, Sparkles } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/lib/data/servicios";
 import { ROUTES } from "@/lib/constants";
@@ -103,12 +104,15 @@ export default function ServiceDetailPage({ params }: Props) {
                             </FadeIn>
                         </div>
 
-                        <FadeIn delay={0.2} className="hidden lg:block">
+                        <FadeIn delay={0.2} className="mt-12 lg:mt-0">
                             <div className="relative rounded-3xl overflow-hidden aspect-square md:aspect-[4/3] lg:aspect-square bg-white/5 border border-white/10 shadow-2xl backdrop-blur-sm">
-                                <img
+                                <Image
                                     src={service.image}
                                     alt={service.title}
-                                    className="w-full h-full object-cover mix-blend-overlay opacity-80"
+                                    fill
+                                    className="object-cover mix-blend-overlay opacity-80"
+                                    priority
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-ayre-950/80 via-transparent to-transparent" />
                             </div>

@@ -85,12 +85,13 @@ export function HeroSection() {
                 </StaggerChildren>
 
                 {/* Imagen del Hero con decoraciones glassmorphism */}
-                <FadeIn delay={0.4} duration={0.8} className="relative hidden lg:block">
+                <FadeIn delay={0.4} duration={0.8} className="relative mt-12 lg:mt-0">
                     <div className="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-soft-xl border-[8px] border-white z-10 bg-stone-100 flex items-center justify-center">
                         <Image 
                             src="/images/inicio_img1.png"
                             alt="Pacientes en terapia Centro Ayre"
                             fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
                             className="object-cover"
                             priority
                         />
